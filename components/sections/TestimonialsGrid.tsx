@@ -129,7 +129,26 @@ function Card({
         </p>
       )}
 
+      {/* No pasted review text yet: our own summary (not a quote) + link to the full review. */}
+      {!t.body.trim() && t.summary && (
+        <div className="mb-5">
+          <p className="text-sm md:text-base text-[#3a3735] leading-relaxed">{t.summary}</p>
+          {t.sourceUrl && (
+            <a
+              href={t.sourceUrl}
+              target="_blank"
+              rel="noopener"
+              className="mt-3 inline-flex min-h-[44px] items-center text-[11px] tracking-[0.18em] uppercase text-[#8a6e3f] hover:text-[#b89868]"
+              style={{ fontFamily: 'var(--font-inter-tight)', fontWeight: 700 }}
+            >
+              Read the full review on Google →
+            </a>
+          )}
+        </div>
+      )}
+
       {/* Body — collapse/expand */}
+      {t.body.trim() && (
       <AnimatePresence initial={false} mode="wait">
         {expanded ? (
           <motion.div
@@ -150,6 +169,7 @@ function Card({
           </p>
         )}
       </AnimatePresence>
+      )}
 
       {showToggle && (
         <button

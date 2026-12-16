@@ -67,7 +67,7 @@ export default function ReviewsPage() {
         }
       />
 
-      <TestimonialsGrid eyebrow="Google reviews" title={<>Every word, unedited.</>} />
+      <TestimonialsGrid eyebrow="Google reviews" title={<>Straight from Google.</>} />
 
       {/* Always link the live Google profile: the source of every review shown here. */}
       <section className="py-12 bg-[#fafaf7] border-t border-[#e2ddd3]">
