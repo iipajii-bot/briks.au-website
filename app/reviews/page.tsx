@@ -60,9 +60,8 @@ export default function ReviewsPage() {
         }
         subtitle={
           <>
-            Homeowners, landlords, property managers and business owners — every
-            review below is from a real Briks job, published with the customer’s
-            permission.
+            Property managers and landlords on working with Briks. Every review
+            below is a real Google review, shown word for word.
           </>
         }
       />
