@@ -45,7 +45,7 @@ const AGENCY_FAQS = [
   },
   {
     q: 'How do emergencies work?',
-    a: 'Tenants call the same number. We work out whether it is an emergency, organise a make-safe or a licensed trade, and tell you what was done. Office hours are Monday to Friday, 8am to 6pm. After hours, tenants follow the make-safe steps on our help page (turn off the water or power), call 000 if anyone is in danger, and leave a message; we call back from 8am the next business day.',
+    a: 'Tenants call the same number. We work out whether it is an emergency, organise a make-safe or a licensed trade, and tell you what was done. We are open 7 days, 8am to 6pm, public holidays included. Outside those hours, tenants follow the make-safe steps on our help page (turn off the water or power), call 000 if anyone is in danger, and leave a message; we call back from 8am the next morning.',
   },
 ] as const
 

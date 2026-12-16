@@ -119,13 +119,15 @@ function Card({
         ))}
       </div>
 
-      {/* Pull-quote (always visible) */}
-      <p
-        className="font-display text-xl md:text-2xl text-[#1a1a1a] leading-snug border-l-2 border-[#8a6e3f] pl-5 mb-5 tracking-[-0.01em]"
-        style={{ fontWeight: 700 }}
-      >
-        “{t.pullQuote}”
-      </p>
+      {/* Pull-quote (only when one is set) */}
+      {t.pullQuote.trim() && (
+        <p
+          className="font-display text-xl md:text-2xl text-[#1a1a1a] leading-snug border-l-2 border-[#8a6e3f] pl-5 mb-5 tracking-[-0.01em]"
+          style={{ fontWeight: 700 }}
+        >
+          “{t.pullQuote}”
+        </p>
+      )}
 
       {/* Body — collapse/expand */}
       <AnimatePresence initial={false} mode="wait">

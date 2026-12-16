@@ -300,7 +300,7 @@ export const TRADES: Trade[] = [
       'Window and door frame repair (heritage and modern)',
     ],
     whatsInvolved: [
-      'A carpenter attends, measures, and discusses material options on-site. Custom joinery is drawn before any timber is ordered — you sign off on the drawing, then we build.',
+      'A carpenter attends, measures, and discusses material options on-site. Custom joinery is drawn before any timber is ordered — you sign off on the drawing, then the carpenter builds it.',
       'For decks and pergolas, we check footings, council setback, and (where required) handle the building consent paperwork. No surprises mid-build.',
       'Heritage work is matched to the existing profile — we mill replacement skirting and architrave to match 1900s and 1920s Adelaide homes. Photos and a sample for sign-off before installation.',
     ],

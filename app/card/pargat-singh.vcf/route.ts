@@ -16,7 +16,7 @@ export function GET() {
     `EMAIL;TYPE=WORK:${SITE.email}`,
     `URL:${SITE.url}`,
     'ADR;TYPE=WORK:;;;Adelaide;SA;;Australia',
-    'NOTE:Property repairs coordinated for real estate agencies\\, landlords and homeowners. Mon to Fri 8am to 6pm.',
+    'NOTE:Property repairs coordinated for real estate agencies\\, landlords and homeowners. 7 days\\, 8am to 6pm\\, public holidays included.',
     'END:VCARD',
   ]
   return new Response(lines.join('\r\n') + '\r\n', {

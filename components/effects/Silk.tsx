@@ -17,22 +17,22 @@ export default function Silk() {
 
       {/* Drifting silk ribbon 1 — brass tint */}
       <div
-        className="absolute -inset-[20%] opacity-50 mix-blend-multiply will-change-transform"
+        className="absolute -inset-[20%] opacity-60 will-change-transform"
         style={{
+          // Soft edges come from the gradient itself: no filter blur or blend mode, so the
+          // drift is a pure transform the GPU moves without repainting (smooth scrolling).
           background:
-            'conic-gradient(from 220deg at 50% 50%, transparent 0deg, rgba(138,110,63,0.10) 90deg, rgba(138,110,63,0.18) 140deg, rgba(138,110,63,0.04) 200deg, transparent 260deg)',
-          filter: 'blur(80px)',
+            'radial-gradient(ellipse 45% 35% at 62% 40%, rgba(138,110,63,0.13) 0%, rgba(138,110,63,0.06) 45%, transparent 75%)',
           animation: 'silkDrift 24s ease-in-out infinite alternate',
         }}
       />
 
       {/* Drifting silk ribbon 2 */}
       <div
-        className="absolute -inset-[20%] opacity-40 mix-blend-multiply will-change-transform"
+        className="absolute -inset-[20%] opacity-50 will-change-transform"
         style={{
           background:
-            'conic-gradient(from 40deg at 50% 50%, transparent 0deg, rgba(184,152,104,0.10) 120deg, rgba(106,85,48,0.14) 180deg, transparent 280deg)',
-          filter: 'blur(110px)',
+            'radial-gradient(ellipse 40% 30% at 30% 65%, rgba(184,152,104,0.12) 0%, rgba(106,85,48,0.05) 50%, transparent 78%)',
           animation: 'silkDrift2 34s ease-in-out infinite alternate',
         }}
       />
@@ -42,7 +42,7 @@ export default function Silk() {
 
       {/* Film grain */}
       <svg
-        className="absolute inset-0 h-full w-full opacity-[0.06] mix-blend-overlay"
+        className="absolute inset-0 h-full w-full opacity-[0.035]"
         xmlns="http://www.w3.org/2000/svg"
       >
         <filter id="silkNoise">

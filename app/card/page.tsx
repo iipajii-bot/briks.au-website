@@ -44,7 +44,7 @@ export default function CardPage() {
         <div className="flex flex-col gap-3">
           <a href={sitePhoneHref()} className={row}>
             <Phone className={icon} aria-hidden />
-            <span className="min-w-0 flex-1"><span className={rowLabel}>Call {SITE.phoneDisplay}</span><span className={rowSub}>Mon to Fri, 8am to 6pm</span></span>
+            <span className="min-w-0 flex-1"><span className={rowLabel}>Call {SITE.phoneDisplay}</span><span className={rowSub}>7 days, 8am to 6pm</span></span>
           </a>
           <a href={`mailto:${SITE.email}`} className={row}>
             <Mail className={icon} aria-hidden />

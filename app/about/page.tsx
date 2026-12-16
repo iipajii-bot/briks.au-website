@@ -12,7 +12,7 @@ import { IMAGES } from '@/lib/images'
 export const metadata: Metadata = {
   title: 'About Briks Building Services — Adelaide',
   description:
-    "Briks Building Services — built by experienced Adelaide tradies. The story, the values, what we won't compromise on.",
+    'Briks Building Services coordinates repairs and maintenance for Adelaide real estate agencies, property managers and landlords, and takes private jobs for homeowners. Who runs it and how we work.',
   alternates: { canonical: '/about' },
   openGraph: {
     type: 'website',
@@ -102,16 +102,17 @@ export default function AboutPage() {
         eyebrow="About Briks"
         title={
           <>
-            Adelaide&rsquo;s tradies are good.{' '}
-            <span className="text-[#8a6e3f]">Finding one is hard.</span>
+            We coordinate the repair.{' '}
+            <span className="text-[#8a6e3f]">Licensed trades do the work.</span>
           </>
         }
         subtitle={
           <>
-            Briks runs out of Adelaide. We organise the repair and
-            independent trades, each licensed in South Australia for their
-            own work, do it: maintenance, repairs and renovations for
-            agencies, landlords, homeowners and businesses.
+            Briks Building Services is an Adelaide maintenance coordinator.
+            Tenants and property managers report a repair to us, we organise an
+            independent trade licensed in South Australia for their own work,
+            get the price approved and see the job through. We also take
+            private jobs for homeowners and businesses.
           </>
         }
       />
@@ -151,28 +152,27 @@ export default function AboutPage() {
                 invoice instead of three.
               </p>
               <p>
-                Most homeowners save up six small jobs before they call anyone,
-                because the friction is worse than the broken tap. Most
-                landlords end up doing the chasing themselves. Most property
-                managers burn ten hours a week ringing back the same plumber.
-                Most businesses just live with the broken thing.
+                Property managers spend their days relaying messages between
+                tenants, owners and trades. Self-managing landlords end up doing
+                the chasing themselves. Homeowners put off small jobs because the
+                friction is worse than the broken tap.
               </p>
               <p
                 className="font-display text-xl md:text-2xl leading-snug border-l-2 border-[#8a6e3f] pl-6 text-[#1a1a1a] my-10"
                 style={{ fontWeight: 700 }}
               >
-                Briks fixes the friction, not the pricing.
+                Briks takes the chasing off your desk.
               </p>
               <p>
-                Same Adelaide trades. Same Adelaide rates. What changes is the
-                experience around them — one call, fast quote, clear timeline,
-                single invoice, photo-documented finish. Whether it&rsquo;s a
-                leaking shower or a kitchen rebuild, the process is the same.
+                One number for the tenant. A written price for you to approve
+                before work starts. Updates until it is done, then before and
+                after photos and one invoice. Whether it&rsquo;s a dripping tap
+                at a rental or a kitchen rebuild at home, the process is the same.
               </p>
               <p className="text-[#1a1a1a] font-medium">
-                That&rsquo;s the whole business. Adelaide builders, plumbers,
-                electricians, painters, handymen — under one roof, on one
-                call, on one invoice.
+                That&rsquo;s the whole business: we coordinate, independent
+                licensed trades do the work, and you deal with one point of
+                contact.
               </p>
             </div>
 
@@ -258,7 +258,7 @@ export default function AboutPage() {
             className="font-display text-3xl md:text-4xl lg:text-5xl leading-[1.1] tracking-[-0.02em] text-[#1a1a1a] text-center mb-10"
             style={{ fontWeight: 700 }}
           >
-            Local team.{' '}
+            Locally run.{' '}
             <span className="text-[#8a6e3f]">Adelaide-only.</span>
           </h2>
 
@@ -287,8 +287,8 @@ export default function AboutPage() {
           </div>
 
           <p className="text-[#3a3735] text-base md:text-lg leading-relaxed text-center max-w-2xl mx-auto">
-            Briks runs across Adelaide with a network of experienced
-            tradies. If you&rsquo;re a licensed tradesperson sick of
+            Briks coordinates a network of independent licensed trades across
+            Adelaide. If you&rsquo;re a licensed tradesperson sick of
             ninety-day invoices, we want to talk. If you&rsquo;re an agency
             principal, homeowner, landlord, or business owner who wants the
             friction gone, the door is open.

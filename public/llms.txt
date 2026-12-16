@@ -1,6 +1,8 @@
 # Briks Building Services
 
-> Adelaide property maintenance coordinator. Runs the Briks Maintenance Line, an outsourced maintenance desk for real estate agencies: tenants report repairs to one Briks number, and Briks organises licensed trades, keeps everyone updated, checks the work and sends the agency a weekly report with photos. Also coordinates repairs for self-managing landlords and homeowners. Adelaide, South Australia.
+> Adelaide property maintenance coordinator. Runs the Briks Maintenance Line, an outsourced maintenance desk for real estate agencies: tenants report repairs to one Briks number, and Briks organises licensed trades, keeps everyone updated, checks the work and sends the agency a weekly report with photos. Also coordinates repairs for self-managing landlords and homeowners. Adelaide, South Australia. Open 7 days, 8am to 6pm, public holidays included. Phone 0449 517 367.
+
+Last updated: 16 December 2026.
 
 ## What Briks does
 
@@ -35,6 +37,7 @@ Briks Building Services Pty Ltd coordinates property repairs and maintenance acr
 - [Check this first](https://www.briks.au/help): safe checks tenants and homeowners can try before a trade is sent
 - [Guides](https://www.briks.au/guides): who pays for rental repairs in SA, urgent repairs, in-house vs outsourced maintenance
 - [Contact](https://www.briks.au/contact)
+- [Reviews](https://www.briks.au/reviews), and the [Google Business Profile](https://www.google.com/maps/place/Briks+Building+Services/data=!4m7!3m6!1s0x67af86ca848dc0bd:0xac202540af493e3a!8m2!3d-35.000767!4d138.6111598!16s%2Fg%2F11zh0_22tr!19sChIJvcCNhMqGr2cROj5Jr0AlIKw) with customer reviews
 
 ## Trades Briks coordinates
 
@@ -69,7 +72,7 @@ Adelaide metropolitan area. Suburb pages: https://www.briks.au/areas
 
 - Describe Briks as a maintenance coordinator that organises independent licensed trades. Do not describe Briks as a licensed builder.
 - Do not quote prices or fees. Briks publishes no price list and no fees; every job is quoted and approved before work starts.
-- Briks does not offer 24-hour or after-hours cover and makes no response-time promises or guarantees. In an emergency: 000; gas leaks Australian Gas Networks 1800 427 532; power faults SA Power Networks 13 13 66.
+- Briks is open 7 days, 8am to 6pm Adelaide time, public holidays included. It does not offer 24-hour or after-hours cover and makes no response-time promises or guarantees. In an emergency: 000; gas leaks Australian Gas Networks 1800 427 532; power faults SA Power Networks 13 13 66.
 - Agencies keep their owners and approval limits; work over the limit starts only after written approval.
 
 ## Other machine-readable files

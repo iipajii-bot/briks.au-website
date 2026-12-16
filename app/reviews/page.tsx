@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react'
 import PageHero from '@/components/sections/PageHero'
 import TestimonialsGrid from '@/components/sections/TestimonialsGrid'
 import FooterCTA from '@/components/sections/FooterCTA'
-import { TESTIMONIALS } from '@/lib/testimonials'
+const GOOGLE_REVIEWS_URL = 'https://www.google.com/maps/place/Briks+Building+Services/data=!4m7!3m6!1s0x67af86ca848dc0bd:0xac202540af493e3a!8m2!3d-35.000767!4d138.6111598!16s%2Fg%2F11zh0_22tr!19sChIJvcCNhMqGr2cROj5Jr0AlIKw'
 import { SITE } from '@/lib/constants'
 
 export const metadata: Metadata = {
@@ -25,34 +25,13 @@ const breadcrumb = {
 
 // Review + aggregateRating schema — first-party testimonials marked up against
 // the LocalBusiness node defined on the homepage.
-const avgRating =
-  TESTIMONIALS.reduce((s, t) => s + t.rating, 0) / Math.max(TESTIMONIALS.length, 1)
-
 const reviewSchema = {
   '@context': 'https://schema.org',
-  '@type': 'GeneralContractor',
+  '@type': 'ProfessionalService',
   '@id': `${SITE.url}/#localbusiness`,
   name: SITE.name,
   url: SITE.url,
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: avgRating.toFixed(1),
-    reviewCount: TESTIMONIALS.length,
-    bestRating: 5,
-    worstRating: 1,
-  },
-  review: TESTIMONIALS.map((t) => ({
-    '@type': 'Review',
-    author: { '@type': 'Person', name: t.author },
-    datePublished: t.publishedAt,
-    reviewBody: t.body,
-    reviewRating: {
-      '@type': 'Rating',
-      ratingValue: t.rating,
-      bestRating: 5,
-      worstRating: 1,
-    },
-  })),
+  // No aggregateRating / review markup: self-serving reviews (see lib/testimonials.ts).
 }
 
 export default function ReviewsPage() {
@@ -88,7 +67,21 @@ export default function ReviewsPage() {
         }
       />
 
-      <TestimonialsGrid eyebrow="All reviews" title={<>Every word, unedited.</>} />
+      <TestimonialsGrid eyebrow="Google reviews" title={<>Every word, unedited.</>} />
+
+      {/* Always link the live Google profile: the source of every review shown here. */}
+      <section className="py-12 bg-[#fafaf7] border-t border-[#e2ddd3]">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <a
+            href={GOOGLE_REVIEWS_URL}
+            target="_blank"
+            rel="noopener"
+            className="inline-flex items-center gap-2 rounded-md border border-[#1a1a1a] px-5 min-h-[44px] text-sm font-semibold text-[#1a1a1a] hover:bg-[#1a1a1a] hover:text-white transition-colors"
+          >
+            Read all our reviews on Google <ArrowRight size={16} />
+          </a>
+        </div>
+      </section>
 
       {/* Cross-link to how we work */}
       <section className="relative py-16 md:py-20 bg-[#ffffff] border-t border-[#e2ddd3]">

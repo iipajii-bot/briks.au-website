@@ -178,7 +178,7 @@ export default function RenovationsPage() {
               { href: '/services/carpentry', label: 'Carpentry' },
               { href: '/services/tiling', label: 'Tiling' },
               { href: '/services', label: 'All services' },
-              { href: '/our-tradies', label: 'Our tradies' },
+              { href: '/our-tradies', label: 'Trade network' },
             ].map((l) => (
               <Link key={l.href} href={l.href} className="group flex items-center justify-between bg-white border border-[#e2ddd3] rounded-md px-4 py-3 hover:border-[#8a6e3f]/60 transition-colors">
                 <span className="text-[#1a1a1a] text-sm" style={{ fontFamily: 'var(--font-inter-tight)', fontWeight: 600 }}>{l.label}</span>

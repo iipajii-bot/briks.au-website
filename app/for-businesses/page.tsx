@@ -388,7 +388,7 @@ export default function ForBusinesses() {
               { href: '/services/gas', label: 'Gas' },
               { href: '/blog/commercial-fit-out-timeline-adelaide', label: 'Fit-out timeline' },
               { href: '/case-studies', label: 'All case studies' },
-              { href: '/our-tradies', label: 'Our tradies' },
+              { href: '/our-tradies', label: 'Trade network' },
               { href: '/contact', label: 'Book a quote' },
             ].map((l) => (
               <Link

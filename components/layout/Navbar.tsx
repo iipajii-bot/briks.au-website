@@ -32,8 +32,8 @@ export default function Navbar() {
         <div
           className={`relative transition-all duration-300 rounded-md ${
             scrolled
-              ? 'bg-[#1a1a1a]/95 backdrop-blur-xl border border-white/10 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.25)]'
-              : 'bg-[#1a1a1a]/85 backdrop-blur-md border border-white/10'
+              ? 'bg-[#1a1a1a]/95 border border-white/10 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.25)]'
+              : 'bg-[#1a1a1a]/95 border border-white/10'
           }`}
           onMouseLeave={() => setOpenMega(null)}
         >

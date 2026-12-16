@@ -1,6 +1,14 @@
+import HeroHeadline from '@/components/home/HeroHeadline'
+import LiveFridayReport from '@/components/home/LiveFridayReport'
+import Silk from '@/components/effects/Silk'
+import MovingBorder from '@/components/effects/MovingBorder'
+import TradesMarquee from '@/components/home/TradesMarquee'
+import TenantChat from '@/components/home/TenantChat'
+import JobJourney from '@/components/home/JobJourney'
+import InboxCollapse from '@/components/home/InboxCollapse'
+import ApprovalSlider from '@/components/home/ApprovalSlider'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import FridayReport from '@/components/home/FridayReport'
 import { STEPS, CHANGES, STAYS, APPROVALS, FAQS } from '@/components/home/homeContent'
 import { SITE, sitePhone, sitePhoneHref } from '@/lib/constants'
 
@@ -11,16 +19,16 @@ import { SITE, sitePhone, sitePhoneHref } from '@/lib/constants'
  * Every claim must stay true: no 24/7, no response guarantees, no licence claim for Briks itself.
  */
 
-const UPDATED = '2026-11-24'
-const UPDATED_LABEL = 'November 2026'
+const UPDATED = '2026-12-16'
+const UPDATED_LABEL = '16 December 2026'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Maintenance Coordination for Real Estate Agencies | Briks' },
+  title: { absolute: 'Briks Building Services | Adelaide Property Maintenance Coordination' },
   description:
     'We handle the tenant and the trades, send you one price to approve, and report every Friday. Repair coordination for real estate agencies.',
   alternates: { canonical: '/' },
   openGraph: {
-    title: 'Maintenance Coordination for Real Estate Agencies | Briks',
+    title: 'Briks Building Services | Adelaide Property Maintenance Coordination',
     description:
       'We handle the tenant and the trades, send you one price to approve, and report every Friday. Repair coordination for real estate agencies.',
     url: SITE.url,
@@ -43,7 +51,8 @@ const jsonLd = {
       description:
         'Adelaide property maintenance coordinator. Runs the Briks Maintenance Line, an outsourced maintenance desk for real estate agencies, and coordinates licensed trades for landlords and homeowners.',
       areaServed: { '@type': 'City', name: 'Adelaide' },
-      sameAs: [SITE.social.linkedin, SITE.social.facebook, SITE.social.instagram],
+      founder: { '@type': 'Person', name: SITE.founderName, jobTitle: 'Founder' },
+      sameAs: [SITE.social.google, SITE.social.linkedin, SITE.social.facebook, SITE.social.instagram],
     },
     {
       '@type': 'ProfessionalService',
@@ -61,6 +70,14 @@ const jsonLd = {
         addressCountry: SITE.addressCountry,
       },
       areaServed: { '@type': 'City', name: 'Adelaide' },
+      // Open 7 days 8am to 6pm, public holidays included (owner, 16 Dec 2026). Not 24/7.
+      openingHoursSpecification: {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+        opens: '08:00',
+        closes: '18:00',
+      },
+      hasMap: SITE.social.google,
     },
     {
       '@type': 'Service',
@@ -131,8 +148,9 @@ export default function HomePage() {
       />
 
       {/* HERO: the answer, then the product */}
-      <section aria-labelledby="hero-h" className="border-b border-[#e2ddd3] bg-[#fafaf7]">
-        <div className={`${wrap} grid items-center gap-12 pb-16 pt-32 md:pb-20 md:pt-36 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16 lg:pb-24 lg:pt-36`}>
+      <section aria-labelledby="hero-h" className="relative overflow-hidden border-b border-[#e2ddd3] bg-[#fafaf7]">
+        <Silk />
+        <div className={`${wrap} relative z-10 grid items-center gap-12 pb-16 pt-32 md:pb-20 md:pt-36 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16 lg:pb-24 lg:pt-36`}>
           <div className="home-enter min-w-0">
             <p className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-[14px] text-[#5a5650]">
               <span>
@@ -150,35 +168,35 @@ export default function HomePage() {
               </span>
             </p>
             <p className={eyebrow}>Maintenance coordination for real estate agencies</p>
-            <h1
+            <HeroHeadline
               id="hero-h"
               className="font-display mt-5 text-[clamp(40px,6.2vw,76px)] font-bold leading-[0.98] text-[#1a1a1a] [text-wrap:balance]"
-            >
-              Tenants call us. We save you the headache.
-            </h1>
+            />
             <p className="mt-6 max-w-[34rem] text-[18px] leading-[1.6] text-[#3a3735]">
               <strong className="font-semibold text-[#1a1a1a]">Every repair handled, approved by you, and on one report every Friday.</strong> With Briks Maintenance Line, tenants
               report every repair to one Briks number. We organise a licensed trade, book access, keep everyone updated and
               review the work. Routine repairs under your limit go ahead, and bigger jobs wait for your written approval.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href="/for-agencies#enquiry" className={btnPrimary}>
-                Book a 15-minute call <Arrow />
-              </Link>
+              <MovingBorder href="/for-agencies#enquiry" variant="glow">
+                Send us one job <Arrow />
+              </MovingBorder>
               <a href="#how" className={btnSecondary}>
                 Read the 5 steps
               </a>
             </div>
           </div>
           <div className="home-enter home-enter--late min-w-0">
-            <FridayReport />
+            <LiveFridayReport />
           </div>
         </div>
       </section>
 
+      <TradesMarquee />
+
       {/* DEFINITION: extractable answer for AI and people */}
       <section aria-labelledby="what-h" className="bg-white">
-        <div className={`${wrap} grid gap-10 py-20 md:grid-cols-12 md:py-28`}>
+        <div className={`${wrap} grid items-center gap-14 py-20 md:grid-cols-12 md:py-28`}>
           <div className="md:col-span-7">
             <p className={eyebrow}>What it is</p>
             <h2 id="what-h" className={`${h2} mt-4`}>
@@ -189,20 +207,23 @@ export default function HomePage() {
               directly. We work out how urgent each job is, book a licensed trade, arrange access, keep the tenant and
               property manager updated and check the finished work. Your agency keeps its owners and its approval limits.
             </p>
-          </div>
-          <dl className="m-0 grid content-start gap-0 md:col-span-4 md:col-start-9 md:mt-14">
+          <dl className="m-0 mt-10 grid max-w-[38rem] content-start gap-0 sm:grid-cols-2 sm:gap-x-8">
             {[
               ['Who it is for', 'Real estate agencies and their property managers'],
               ['Where', 'The Adelaide metropolitan area'],
               ['Who does the work', 'Independent trades licensed in South Australia'],
               ['Approvals', 'Under your limit it goes ahead; over it, only with your written yes'],
             ].map(([k, v]) => (
-              <div key={k} className="border-t border-[#e2ddd3] py-4 last:border-b">
+              <div key={k} className="border-t border-[#e2ddd3] py-4">
                 <dt className="font-heading text-[12px] font-semibold uppercase tracking-[0.16em] text-[#5a5650]">{k}</dt>
                 <dd className="m-0 mt-1 text-[16px] font-medium text-[#1a1a1a]">{v}</dd>
               </div>
             ))}
           </dl>
+          </div>
+          <div className="md:col-span-5">
+            <TenantChat />
+          </div>
         </div>
       </section>
 
@@ -215,15 +236,7 @@ export default function HomePage() {
               From the tenant&rsquo;s call to the Friday report.
             </h2>
           </div>
-          <ol className="m-0 mt-12 grid list-none gap-0 p-0 md:grid-cols-5 md:gap-6">
-            {STEPS.map((s, i) => (
-              <li key={s.title} className="border-t-2 border-[#1a1a1a] py-5 md:py-6">
-                <span className="font-ticker text-[15px] text-[#8a6e3f]">{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="font-heading mt-3 text-[18px] font-bold leading-snug text-[#1a1a1a]">{s.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-[#3a3735]">{s.body}</p>
-              </li>
-            ))}
-          </ol>
+          <JobJourney steps={STEPS} />
           <p className="mt-10 max-w-[44rem] text-[16px] leading-relaxed text-[#3a3735]">
             <strong className="font-semibold text-[#1a1a1a]">Over your approval limit?</strong> We send you a quote first
             and nothing starts until you or the owner say yes.
@@ -234,11 +247,13 @@ export default function HomePage() {
       {/* CONTROL: what changes, what stays */}
       <section aria-labelledby="control-h" className="bg-white">
         <div className={`${wrap} py-20 md:py-28`}>
+          <div className="grid gap-14 md:grid-cols-12">
+          <div className="md:col-span-6">
           <p className={eyebrow}>Your agency stays in charge</p>
           <h2 id="control-h" className={`${h2} mt-4 max-w-[40rem]`}>
             We take the running around. You keep the decisions.
           </h2>
-          <div className="mt-12 grid gap-10 md:grid-cols-2 md:gap-16">
+          <div className="mt-12 grid gap-10">
             {[
               { title: 'What changes for your property managers', items: CHANGES },
               { title: 'What stays yours', items: STAYS },
@@ -256,6 +271,11 @@ export default function HomePage() {
               </div>
             ))}
           </div>
+          </div>
+          <div className="md:col-span-6 md:pt-4">
+            <InboxCollapse />
+          </div>
+          </div>
         </div>
       </section>
 
@@ -271,15 +291,18 @@ export default function HomePage() {
               You set the limit once. Anything over it comes to you as a quote by email and a phone call, and nothing
               starts until you approve it in writing.
             </p>
-          </div>
-          <dl className="m-0 md:col-span-6 md:col-start-7">
+          <dl className="m-0 mt-10">
             {APPROVALS.map((p) => (
-              <div key={p.q} className="grid gap-1 border-t border-[#e2ddd3] py-5 last:border-b sm:grid-cols-[13rem_minmax(0,1fr)] sm:gap-6">
+              <div key={p.q} className="grid gap-1 border-t border-[#e2ddd3] py-5 last:border-b sm:grid-cols-[13rem_minmax(0,1fr)] sm:gap-6 md:grid-cols-1 md:gap-1 lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-6">
                 <dt className="font-heading text-[15px] font-semibold text-[#1a1a1a]">{p.q}</dt>
                 <dd className="m-0 text-[15px] leading-relaxed text-[#3a3735]">{p.a}</dd>
               </div>
             ))}
           </dl>
+          </div>
+          <div className="md:col-span-6 md:col-start-7">
+            <ApprovalSlider />
+          </div>
         </div>
       </section>
 
@@ -293,7 +316,7 @@ export default function HomePage() {
             </h2>
             <p className="mt-6 max-w-[32rem] text-[17px] leading-relaxed text-[#d6d0c4]">
               Your next repair is the test. We arrange it, you approve it as normal, and you judge us on
-              how it went. If we don't make it easier, you've lost nothing. No contract, nothing to install.
+              how it went. If we don&rsquo;t make it easier, you&rsquo;ve lost nothing. No contract, nothing to install.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link

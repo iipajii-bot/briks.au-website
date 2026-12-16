@@ -19,7 +19,7 @@ const breadcrumb = {
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url },
-    { '@type': 'ListItem', position: 2, name: 'Our Tradies', item: `${SITE.url}/our-tradies` },
+    { '@type': 'ListItem', position: 2, name: 'Trade network', item: `${SITE.url}/our-tradies` },
   ],
 }
 
@@ -41,7 +41,7 @@ export default function OurTradiesPage() {
       />
 
       <PageHero
-        eyebrow="Our tradies"
+        eyebrow="Trade network"
         title={
           <>
             Adelaide&rsquo;s{' '}

@@ -80,6 +80,18 @@ export const FAQS = [
     a: 'The Adelaide metropolitan area.',
   },
   {
+    q: 'What are your hours? Are you open on weekends and public holidays?',
+    a: 'Briks is open 7 days, 8am to 6pm Adelaide time, public holidays included, with no Christmas close-down. Outside those hours tenants follow the make-safe steps on our help page, call 000 if anyone is in danger and leave a message, and we call back from 8am.',
+  },
+  {
+    q: 'Is Briks a builder or a coordinator?',
+    a: 'A coordinator. Briks takes the tenant call, books the trade, arranges access, keeps everyone updated and checks the finished work. The repair itself is done by independent trades, each licensed in South Australia for their own work.',
+  },
+  {
+    q: 'Do you work with self-managing landlords and homeowners too?',
+    a: 'Yes. Self-managing landlords use the same service: the tenant calls Briks and the landlord approves the price before work starts. Homeowners can book private jobs with a written quote first.',
+  },
+  {
     q: 'How do we start?',
     a: 'With one job. Send us your next repair, or give one tenant our number, and tell us your approval limit. We arrange it, you approve as normal, and you judge us on how it went. If it works, send the next one. No contract and nothing to install.',
   },

@@ -25,6 +25,8 @@ export const SITE = {
     facebook: 'https://www.facebook.com/briksbuilding',
     instagram: 'https://www.instagram.com/briksbuilding',
     youtube: 'https://www.youtube.com/@briksbuilding',
+    // Google Business Profile (reviews). Bing Places syncs from it.
+    google: 'https://www.google.com/maps/place/Briks+Building+Services/data=!4m7!3m6!1s0x67af86ca848dc0bd:0xac202540af493e3a!8m2!3d-35.000767!4d138.6111598!16s%2Fg%2F11zh0_22tr!19sChIJvcCNhMqGr2cROj5Jr0AlIKw',
   },
   // Feature flags — flip to surface gated content
   features: {
@@ -57,10 +59,12 @@ export const whatsappHref = (text?: string) => {
   return text ? `${base}?text=${encodeURIComponent(text)}` : base
 }
 
+// Audience-first (owner, 16 Dec 2026): Briks coordinates maintenance for agencies, PMs and
+// landlords; private homeowner jobs stay, under "Who we help". The mega key stays 'services'.
 export const NAV_LINKS = [
-  { label: 'Services', href: '/services', mega: 'services' as const },
-  { label: 'How We Work', href: '/how-it-works', mega: null },
-  { label: 'Our Tradies', href: '/our-tradies', mega: null },
+  { label: 'Who we help', href: '/for-agencies', mega: 'services' as const },
+  { label: 'How it works', href: '/how-it-works', mega: null },
+  { label: 'Trade network', href: '/our-tradies', mega: null },
   { label: 'About', href: '/about', mega: 'about' as const },
   { label: 'FAQ', href: '/faq', mega: 'faq' as const },
   { label: 'Contact', href: '/contact', mega: null },
@@ -79,8 +83,30 @@ type MegaCol = {
 export const MEGA_MENUS: Record<MegaKey, ReadonlyArray<MegaCol>> = {
   services: [
     {
-      label: 'Trades',
-      intro: 'Each trade, dedicated page.',
+      label: 'Rental property',
+      intro: 'We run the repair side for you.',
+      items: [
+        { label: 'Real estate agencies', href: '/for-agencies', blurb: 'Tenant repairs coordinated, one price to approve.' },
+        { label: 'Property managers', href: '/for-property-managers', blurb: 'Fewer calls, a Friday report.' },
+        { label: 'Self-managing landlords', href: '/for-landlords', blurb: 'Your tenant calls us, you approve.' },
+      ],
+      seeAll: { label: 'How it works', href: '/how-it-works' },
+    },
+    {
+      label: 'Your own place',
+      intro: 'Private jobs, written quote first.',
+      items: [
+        { label: 'Homeowners', href: '/for-homeowners', blurb: 'Repairs, handyman, small renos.' },
+        { label: 'Businesses', href: '/for-businesses', blurb: 'Shopfront, office, strata.' },
+        { label: 'Renovations', href: '/renovations' },
+        { label: 'Pre-Buy Inspection', href: '/services/pre-buy-inspection' },
+        { label: 'Emergency contacts', href: '/emergency' },
+      ],
+      seeAll: { label: 'Get a quote', href: '/contact' },
+    },
+    {
+      label: 'Trades we coordinate',
+      intro: 'Independent trades, licensed in SA for their own work.',
       items: [
         { label: 'Plumbing', href: '/services/plumbing' },
         { label: 'Electrical', href: '/services/electrical' },
@@ -90,28 +116,7 @@ export const MEGA_MENUS: Record<MegaKey, ReadonlyArray<MegaCol>> = {
         { label: 'Roofing & Gutters', href: '/services/roofing-gutters' },
         { label: 'Handyman', href: '/services/handyman' },
       ],
-      seeAll: { label: 'Get a quote', href: '/contact' },
-    },
-    {
-      label: 'Projects',
-      intro: 'Bigger jobs, project-managed.',
-      items: [
-        { label: 'Pre-Buy Inspection', href: '/services/pre-buy-inspection' },
-        { label: 'Renovations', href: '/renovations' },
-        { label: 'Emergency contacts', href: '/emergency' },
-      ],
-      seeAll: { label: 'All projects', href: '/renovations' },
-    },
-    {
-      label: 'Who we work with',
-      intro: 'Same trades, four ways in.',
-      items: [
-        { label: 'Homeowners', href: '/for-homeowners', blurb: 'Repairs, handyman, small renos.' },
-        { label: 'Landlords', href: '/for-landlords', blurb: 'Single-property investors.' },
-        { label: 'Property Managers', href: '/for-property-managers', blurb: 'Tapi-native, one invoice.' },
-        { label: 'Businesses', href: '/for-businesses', blurb: 'Shopfront, office, strata.' },
-      ],
-      seeAll: { label: 'How we work', href: '/how-it-works' },
+      seeAll: { label: 'All services', href: '/services' },
     },
   ],
   about: [
@@ -167,9 +172,9 @@ export const MEGA_MENUS: Record<MegaKey, ReadonlyArray<MegaCol>> = {
 
 // Back-compat alias (older imports). Now derived from MEGA_MENUS.
 export const SERVICES_MEGA = {
-  trades: MEGA_MENUS.services[0],
+  trades: MEGA_MENUS.services[2],
   projects: MEGA_MENUS.services[1],
-  industries: MEGA_MENUS.services[2],
+  industries: MEGA_MENUS.services[0],
 } as const
 
 export type Service = {
@@ -1086,7 +1091,7 @@ export const VALUE_PROPS = [
   {
     icon: 'Clock',
     title: 'Fast, Reliable Response',
-    body: 'Routine or emergency — we respond fast. Our trades network covers the metro area, so jobs get attended promptly, every time.',
+    body: 'Routine or urgent, we organise a licensed independent trade from the network across metro Adelaide and keep you updated until it is done.',
   },
 ]
 

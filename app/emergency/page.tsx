@@ -72,7 +72,7 @@ const howToSchema = {
   })),
 }
 
-const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Emergency building services dispatch', name: 'Adelaide repair help', description: 'Briks is an Adelaide business that organises repairs, maintenance and renovation work. Independent trades are licensed in South Australia for their own work.', provider: { '@id': `${SITE.url}/#organization` }, areaServed: { '@type': 'City', name: 'Adelaide' }, url: `${SITE.url}/emergency`, hoursAvailable: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '00:00', closes: '23:59' } }
+const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Emergency building services dispatch', name: 'Adelaide repair help', description: 'Briks is an Adelaide business that organises repairs, maintenance and renovation work. Independent trades are licensed in South Australia for their own work.', provider: { '@id': `${SITE.url}/#organization` }, areaServed: { '@type': 'City', name: 'Adelaide' }, url: `${SITE.url}/emergency`, hoursAvailable: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '08:00', closes: '18:00' } }
 
 export default function EmergencyPage() {
   return (

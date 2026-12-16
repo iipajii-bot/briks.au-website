@@ -13,23 +13,21 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default:
-      'Briks Building Services | Adelaide Maintenance, Repairs, Renovations',
+      'Briks Building Services | Adelaide Property Maintenance Coordination',
     template: '%s',
   },
   description:
-    'Briks organises repairs and maintenance in Adelaide. One number, licensed independent trades, written quotes, before and after photos and one invoice.',
+    'Briks Building Services coordinates repairs and maintenance for Adelaide real estate agencies, property managers and landlords. Licensed independent trades, a price to approve first, photos and one invoice.',
   keywords: [
+    'property maintenance coordination Adelaide',
+    'real estate agency maintenance Adelaide',
+    'rental property repairs Adelaide',
+    'landlord maintenance Adelaide',
+    'property maintenance Adelaide',
     'Adelaide building services',
-    'Adelaide maintenance',
     'Adelaide handyman',
     'Adelaide renovations',
-    'kitchen renovation Adelaide',
-    'bathroom renovation Adelaide',
-    'commercial fit-out Adelaide',
     'emergency repairs Adelaide',
-    'property maintenance Adelaide',
-    'plumber electrician Adelaide',
-    'real estate agency maintenance Adelaide',
   ],
   alternates: {
     canonical: '/',
@@ -40,7 +38,7 @@ export const metadata: Metadata = {
     siteName: 'Briks Building Services',
     url: SITE_URL,
     title:
-      'Briks Building Services | Adelaide Maintenance, Repairs, Renovations',
+      'Briks Building Services | Adelaide Property Maintenance Coordination',
     description:
       'Briks organises repairs and maintenance in Adelaide for homeowners, landlords, property managers and agencies. One number, licensed independent trades.',
     images: [
@@ -54,7 +52,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Briks Building Services | Adelaide Maintenance, Repairs, Renovations',
+    title: 'Briks Building Services | Adelaide Property Maintenance Coordination',
     description:
       'Briks organises repairs and maintenance in Adelaide. One number, licensed independent trades, one invoice.',
   },

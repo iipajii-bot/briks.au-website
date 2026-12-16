@@ -109,7 +109,7 @@ export default function WordRotator({
   const widest = words.reduce((a, b) => (a.length >= b.length ? a : b))
 
   return (
-    <span className="relative inline-block align-baseline overflow-hidden">
+    <span className="relative inline-block align-baseline pb-[0.14em] -mb-[0.14em]" style={{ overflow: 'clip' }}>
       {/* Invisible spacer locks width to widest word */}
       <span className="invisible whitespace-nowrap" aria-hidden>
         {widest}
