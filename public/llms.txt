@@ -1,8 +1,8 @@
 # Briks Building Services
 
-> Adelaide property maintenance coordinator. Runs the Briks Maintenance Line, an outsourced maintenance desk for real estate agencies: tenants report repairs to one Briks number, and Briks organises licensed trades, keeps everyone updated, checks the work and sends the agency a weekly report with photos. Also coordinates repairs for self-managing landlords and homeowners. Adelaide, South Australia. Open 7 days, 8am to 6pm, public holidays included. Phone 0449 517 367.
+> Adelaide property maintenance coordinator. Runs the Briks Maintenance Line, an outsourced maintenance desk for real estate agencies: tenants report repairs to one Briks number, and Briks organises licensed trades, keeps everyone updated, checks the work and sends the agency a weekly report with photos. Also coordinates repairs for self-managing landlords and homeowners. Adelaide, South Australia. Open 7 days, 8am to 6pm, public holidays included. After 6pm tenants can still call or text and urgent jobs are booked first thing; Briks does not offer 24/7 or after-hours emergency cover. Phone 0449 517 367.
 
-Last updated: 16 December 2026.
+Last updated: 18 December 2026.
 
 ## What Briks does
 
@@ -24,7 +24,6 @@ Briks Building Services Pty Ltd coordinates property repairs and maintenance acr
 
 - Self-managing landlords: tenants report repairs to Briks; the landlord approves anything over their limit.
 - Homeowners: a written quote before any work starts.
-- Flooring: supply and installation of hybrid, laminate, vinyl and carpet (floating floors).
 
 ## Key pages
 
@@ -36,6 +35,7 @@ Briks Building Services Pty Ltd coordinates property repairs and maintenance acr
 - [All services](https://www.briks.au/services)
 - [Check this first](https://www.briks.au/help): safe checks tenants and homeowners can try before a trade is sent
 - [Guides](https://www.briks.au/guides): who pays for rental repairs in SA, urgent repairs, in-house vs outsourced maintenance
+- [FAQ](https://www.briks.au/faq): property managers, landlords, homeowners and tradies on one page
 - [Contact](https://www.briks.au/contact)
 - [Reviews](https://www.briks.au/reviews), and the [Google Business Profile](https://www.google.com/maps/place/Briks+Building+Services/data=!4m7!3m6!1s0x67af86ca848dc0bd:0xac202540af493e3a!8m2!3d-35.000767!4d138.6111598!16s%2Fg%2F11zh0_22tr!19sChIJvcCNhMqGr2cROj5Jr0AlIKw) with customer reviews
 
@@ -56,7 +56,7 @@ Each is carried out by an independent tradesperson licensed in South Australia f
 
 ## Service area
 
-Adelaide metropolitan area. Suburb pages: https://www.briks.au/areas
+Metropolitan Adelaide and the Adelaide Hills, most rental work in the northern and north-eastern suburbs. Each suburb page describes the local rental stock, the repairs tenants report most and how coordination works there: https://www.briks.au/areas
 
 ## Facts
 

@@ -94,13 +94,11 @@ export const MEGA_MENUS: Record<MegaKey, ReadonlyArray<MegaCol>> = {
     },
     {
       label: 'Your own place',
-      intro: 'Private jobs, written quote first.',
+      intro: 'Private repairs, written quote first.',
       items: [
-        { label: 'Homeowners', href: '/for-homeowners', blurb: 'Repairs, handyman, small renos.' },
-        { label: 'Businesses', href: '/for-businesses', blurb: 'Shopfront, office, strata.' },
-        { label: 'Renovations', href: '/renovations' },
-        { label: 'Pre-Buy Inspection', href: '/services/pre-buy-inspection' },
-        { label: 'Emergency contacts', href: '/emergency' },
+        { label: 'Homeowners', href: '/for-homeowners', blurb: 'The small jobs list, sorted.' },
+        { label: 'Urgent repairs', href: '/emergency', blurb: 'What to do first, who to call.' },
+        { label: 'Check this first', href: '/help', blurb: 'Simple fixes before a trade is booked.' },
       ],
       seeAll: { label: 'Get a quote', href: '/contact' },
     },
@@ -113,8 +111,9 @@ export const MEGA_MENUS: Record<MegaKey, ReadonlyArray<MegaCol>> = {
         { label: 'Carpentry', href: '/services/carpentry' },
         { label: 'Painting', href: '/services/painting' },
         { label: 'Tiling', href: '/services/tiling' },
-        { label: 'Roofing & Gutters', href: '/services/roofing-gutters' },
-        { label: 'Handyman', href: '/services/handyman' },
+        { label: 'Roofing', href: '/services/roofing' },
+        { label: 'Gutters', href: '/services/gutters' },
+        { label: 'Small repairs', href: '/services/handyman' },
       ],
       seeAll: { label: 'All services', href: '/services' },
     },
@@ -125,8 +124,8 @@ export const MEGA_MENUS: Record<MegaKey, ReadonlyArray<MegaCol>> = {
       intro: 'Why Briks exists, who runs it.',
       items: [
         { label: 'About Briks', href: '/about', blurb: 'The story and four rules.' },
-        { label: 'Trade network', href: '/about/network', blurb: 'Standards, vetting, allocation.' },
-        { label: 'Reviews', href: '/reviews', blurb: 'What Adelaide customers say.' },
+        { label: 'Our trades', href: '/our-tradies', blurb: 'Who does the work, and how they are checked.' },
+        { label: 'Reviews', href: '/reviews', blurb: 'Real Google reviews, word for word.' },
       ],
       seeAll: { label: 'Read the story', href: '/about' },
     },
@@ -141,31 +140,15 @@ export const MEGA_MENUS: Record<MegaKey, ReadonlyArray<MegaCol>> = {
   ],
   faq: [
     {
-      label: 'General',
-      intro: 'Five questions everyone asks.',
+      label: 'FAQ',
+      intro: 'All questions on one page.',
       items: [
-        { label: 'All FAQs', href: '/faq', blurb: 'Universal questions.' },
+        { label: 'Property managers and agencies', href: '/faq#property-managers' },
+        { label: 'Self-managing landlords', href: '/faq#landlords' },
+        { label: 'Homeowners', href: '/faq#homeowners' },
+        { label: 'Tradies', href: '/faq#trades' },
       ],
       seeAll: { label: 'Open the FAQ', href: '/faq' },
-    },
-    {
-      label: 'For customers',
-      intro: 'By audience.',
-      items: [
-        { label: 'Homeowners', href: '/faq/homeowners' },
-        { label: 'Landlords', href: '/faq/landlords' },
-        { label: 'Businesses', href: '/faq/businesses' },
-      ],
-      seeAll: { label: 'Talk to us', href: '/contact' },
-    },
-    {
-      label: 'For pros',
-      intro: 'Agencies + tradies.',
-      items: [
-        { label: 'Property Managers', href: '/faq/property-managers' },
-        { label: 'Tradies', href: '/faq/trades' },
-      ],
-      seeAll: { label: 'Apply / partner', href: '/trade-partners' },
     },
   ],
 }

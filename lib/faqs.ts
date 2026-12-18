@@ -4,24 +4,24 @@ export type QA = { q: string; a: string }
 
 export const FAQ_GENERAL: QA[] = [
   {
-    q: 'What kind of jobs does Briks do?',
-    a: 'Maintenance, repairs, handyman jobs, and renovations — kitchens, bathrooms, extensions, decks, fit-outs. Plumbing, electrical, carpentry, painting, tiling, roofing, gutters, gas, locksmith, glazier, HVAC. The only thing we do not do is new home builds.',
+    q: 'What does Briks do?',
+    a: 'Briks coordinates rental repairs and maintenance in Adelaide. Tenants report repairs to one Briks number, Briks books the right independent licensed trade, arranges access and keeps the tenant updated, and the property manager gets one report every Friday. Briks does not do the trade work itself.',
+  },
+  {
+    q: 'Who is Briks for?',
+    a: 'Property managers and real estate agencies first, plus self-managing landlords. Homeowners can also send Briks a list of small repairs, with a written quote before any work starts.',
   },
   {
     q: 'How fast can you come out?',
-    a: 'Briks does not promise response or completion times. Homeowners and businesses get a written quote before work starts, including for renovations. Landlords and agencies set an approval limit. Anything over it is quoted first. If anyone is in danger call 000. Briks can organise the repair once it is safe.',
+    a: 'Briks does not promise response or completion times. Agencies and landlords set an approval limit: jobs under it go ahead, anything over it comes to them as a written quote first. Tenants can call 7 days, 8am to 6pm, public holidays included. If anyone is in danger call 000. Briks can organise the repair once it is safe.',
   },
   {
     q: 'Where do you work?',
-    a: 'Adelaide metro. From Gawler in the north to Aldinga in the south, Glenelg in the west to Mount Barker in the east. 38+ suburbs covered. See the service area page for the full list.',
+    a: 'Metropolitan Adelaide and the Adelaide Hills, with most rental work in the northern and north-eastern suburbs. See the service areas page for suburb detail.',
   },
   {
     q: 'Is there a contract or subscription?',
-    a: 'No. Briks is pay-per-job. Call us when you need a tradie. There is no subscription, no retainer, no lock-in. Use us once or every week — either works.',
-  },
-  {
-    q: 'What if a tradesperson does bad work?',
-    a: 'One name carries the liability — Briks. If remediation is required, we coordinate and cover it; you do not chase an individual tradesperson for a fix. Every job is documented with photos and an audit trail.',
+    a: 'No. There is no lock-in and no software change. Agencies keep their owners, their approval rules and can keep preferred trades. Send us one job and judge us on that.',
   },
 ]
 
@@ -32,26 +32,26 @@ export const FAQ_HOMEOWNERS: QA[] = [
   },
   {
     q: 'How do I get a quote?',
-    a: 'Phone, online form, or email. Two sentences is enough — broken thing, address, when it is a problem. We come back quickly with a written price.',
+    a: 'Phone, online form, or email. Two sentences is enough: what is broken, the address, and when it became a problem. We come back quickly with a written price.',
   },
   {
-    q: 'Do you do renovations for homeowners?',
-    a: 'Yes — kitchens, bathrooms, extensions, decks, structural alterations. Project-managed end-to-end with itemised quotes. We do not do new home builds.',
+    q: 'What jobs can homeowners send Briks?',
+    a: 'The repairs that pile up: leaking taps, sticking doors, gutters, power points, patching and painting, broken fixtures. Briks books the right independent licensed trade and you get a written quote before any work starts.',
   },
   {
     q: 'Can I be home for the work?',
-    a: 'Yes, or not. We work whichever way suits — you home, you out, key handover, lockbox. Photos before and after either way.',
+    a: 'Yes, or not. We work whichever way suits: you home, you out, key handover, lockbox. Photos before and after either way.',
   },
   {
     q: 'How do I pay?',
-    a: 'Single tax invoice once the job is finished. Direct deposit, card, or EFT. Larger renovations are split into staged payments tied to milestones.',
+    a: 'Single tax invoice once the job is finished. Direct deposit, card, or EFT. Payment terms for quoted jobs are set out on the quote.',
   },
 ]
 
 export const FAQ_LANDLORDS: QA[] = [
   {
-    q: 'I manage my own rental — does Briks work for me?',
-    a: 'Yes. Adelaide landlords who self-manage can use Briks to coordinate repairs, maintenance and renovation work.',
+    q: 'I manage my own rental. Does Briks work for me?',
+    a: 'Yes. Adelaide landlords who self-manage can use Briks to coordinate repairs and maintenance: your tenant calls Briks, not you, and anything over your approval limit comes to you as a quote first.',
   },
   {
     q: 'Can you provide compliance certs?',
@@ -59,7 +59,7 @@ export const FAQ_LANDLORDS: QA[] = [
   },
   {
     q: 'What about end-of-lease make-ready?',
-    a: 'Full service — cleaning, carpet steam, painting, repairs, garden cleanup, lock re-key, bond inspection prep — coordinated as one job with one invoice.',
+    a: 'Full service: cleaning, carpet steam, painting, repairs, garden cleanup, lock re-key and bond inspection prep, coordinated as one job with one invoice.',
   },
   {
     q: 'Can you handle after-hours tenant emergencies?',
@@ -105,7 +105,7 @@ export const FAQ_PROPERTY_MANAGERS: QA[] = [
 export const FAQ_BUSINESSES: QA[] = [
   {
     q: 'Do you work outside trading hours?',
-    a: 'No. We do not offer after hours or overnight cover. We can organise repairs, maintenance and renovation work once it is safe.',
+    a: 'No. We do not offer after hours or overnight cover. Tenants can still call or text after 6pm, urgent jobs are booked first thing, and Briks can organise the repair once it is safe.',
   },
   {
     q: 'Can you handle commercial fit-outs?',
@@ -116,7 +116,7 @@ export const FAQ_BUSINESSES: QA[] = [
     a: 'Yes. We invoice the strata committee, body corporate, or strata manager directly. Documentation suitable for committee minutes and AGM reporting included.',
   },
   {
-    q: 'What about compliance — test-and-tag, RCD, smoke alarms?',
+    q: 'What about compliance: test-and-tag, RCD, smoke alarms?',
     a: 'All handled. Annual compliance schedules can be set up and tracked, with reminders sent before each due date. Certificates filed digitally.',
   },
   {
@@ -128,7 +128,7 @@ export const FAQ_BUSINESSES: QA[] = [
 export const FAQ_TRADES: QA[] = [
   {
     q: 'How do tradies join Briks?',
-    a: 'Apply via the Trade Partners page. Trades must be licensed in South Australia for their own work. We organise repairs, maintenance and renovation work.',
+    a: 'Apply via the Trade Partners page. Trades must be licensed in South Australia for their own work. Briks coordinates rental repairs and maintenance.',
   },
   {
     q: 'What does Briks pay tradies?',

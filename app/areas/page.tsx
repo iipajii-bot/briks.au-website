@@ -7,9 +7,9 @@ import { SUBURB_CONTENT } from '@/lib/suburb-content'
 import { SITE } from '@/lib/constants'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Adelaide Suburbs We Cover | Briks' },
+  title: { absolute: 'Rental Maintenance Across Adelaide Suburbs | Briks' },
   description:
-    'Find your suburb: Briks organises repairs and maintenance across Adelaide, from the CBD and coast to the northern suburbs and the Hills.',
+    'Briks coordinates rental repairs and maintenance for Adelaide property managers and landlords, from the northern suburbs and CBD to the coast and the Hills.',
   alternates: { canonical: '/areas' },
 }
 
@@ -44,16 +44,16 @@ export default function AreasIndexPage() {
         eyebrow="Service areas"
         title={
           <>
-            Adelaide{' '}
-            <span className="text-[#8a6e3f]">— covered.</span>
+            Rental maintenance,{' '}
+            <span className="text-[#8a6e3f]">across Adelaide.</span>
           </>
         }
         subtitle={
           <>
-            Briks coordinates licensed tradies across the full Adelaide
-            metropolitan area and the Adelaide Hills. Click your suburb for
-            local detail — common issues, leading trades, and recent jobs in
-            the area.
+            Briks coordinates rental repairs for property managers, agencies and
+            self-managing landlords across metropolitan Adelaide and the Hills.
+            Pick a suburb to see its rental stock, the repairs tenants report
+            most, and how coordination works there.
           </>
         }
       />

@@ -10,9 +10,9 @@ import { SITE, sitePhone, sitePhoneHref } from '@/lib/constants'
  */
 
 export const metadata: Metadata = {
-  title: 'Repair and Maintenance Services in Adelaide | Briks',
+  title: 'Rental Repairs We Coordinate in Adelaide | Briks',
   description:
-    'Every trade Briks organises in Adelaide: plumbing, electrical, carpentry, painting, tiling, roofing, gutters, gas, air-con and handyman work.',
+    'Every trade Briks coordinates for Adelaide rentals: plumbing, electrical, carpentry, painting, tiling, roofing, gutters, gas, air-con and small repairs, for property managers and landlords.',
   alternates: { canonical: '/services' },
 }
 
@@ -30,14 +30,10 @@ const TRADES = [
 ] as const
 
 const BIGGER = [
-  { href: '/maintenance', name: 'Property maintenance', body: 'Repairs and upkeep for homes and rentals, one invoice per job.' },
-  { href: '/services/end-of-lease', name: 'End of lease repairs', body: 'Patch, paint and fix between tenants.' },
-  { href: '/renovations', name: 'Renovations', body: 'Bathrooms, kitchens and bigger jobs, quoted in writing first.' },
+  { href: '/services/end-of-lease', name: 'End of lease repairs', body: 'Patch, paint and fix between tenants, coordinated as one job.' },
   { href: '/emergency', name: 'Urgent repairs', body: 'What to do first, who to call, and how we organise the repair.' },
-  { href: '/handyman', name: 'Handyman jobs', body: 'Lists of small jobs done in one visit.' },
-  { href: '/services/pre-buy-inspection', name: 'Pre-purchase inspections', body: 'A building check before you buy.' },
-  { href: '/services/preventative-maintenance', name: 'Preventative maintenance', body: 'Regular checks that catch small problems early.' },
-  { href: '/services/renovations', name: 'Renovation projects', body: 'How a multi-trade renovation is run.' },
+  { href: '/services/handyman', name: 'Small repairs', body: 'The list of small jobs a rental needs, booked in one visit.' },
+  { href: '/help', name: 'Check this first', body: 'Simple fixes a tenant can try before a trade is booked.' },
 ] as const
 
 export default function ServicesPage() {
@@ -54,7 +50,7 @@ export default function ServicesPage() {
       <section className={`${ground.warm} ${cls.heroPad}`}>
         <div className={cls.wrap}>
           <p className={cls.eyebrow}>Services · Adelaide</p>
-          <h1 className={`${cls.h1} mt-5 max-w-[16ch]`}>Every trade a house needs, through one number.</h1>
+          <h1 className={`${cls.h1} mt-5 max-w-[16ch]`}>Every trade a rental needs, through one number.</h1>
           <p className={`${cls.lead} mt-6 max-w-[60ch]`}>
             Briks organises the work. Independent trades, each licensed in South Australia for their own work, do it. You get a
             written quote or your approval limit first, then before and after photos and one invoice.
@@ -101,7 +97,7 @@ export default function ServicesPage() {
           <p className="mt-8 text-[15px] text-[#5a5650]">
             Simple problem? Try the <Link href="/help" className={cls.textLink}>check-this-first guide</Link> before anyone is sent. Renting or
             managing rentals? See <Link href="/for-landlords" className={cls.textLink}>landlords</Link> and{' '}
-            <Link href="/for-property-managers" className={cls.textLink}>property managers</Link>.
+            <Link href="/for-agencies" className={cls.textLink}>agencies and property managers</Link>.
           </p>
         </div>
       </section>

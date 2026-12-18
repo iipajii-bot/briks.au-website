@@ -63,10 +63,7 @@ const SOCIAL_LINKS: { url: string; name: 'linkedin' | 'facebook' | 'instagram' |
 
 const serviceLinks = [
   { label: 'All services', href: '/services' },
-  { label: 'Property maintenance', href: '/maintenance' },
   { label: 'Urgent repairs', href: '/emergency' },
-  { label: 'Handyman jobs', href: '/handyman' },
-  { label: 'Renovations', href: '/renovations' },
   { label: 'End of lease', href: '/services/end-of-lease' },
   { label: 'Plumbing', href: '/services/plumbing' },
   { label: 'Electrical', href: '/services/electrical' },
@@ -80,6 +77,9 @@ const companyLinks = [
   { label: 'For homeowners', href: '/for-homeowners' },
   { label: 'Check this first', href: '/help' },
   { label: 'Guides', href: '/guides' },
+  { label: 'Reviews', href: '/reviews' },
+  { label: 'Our trades', href: '/our-tradies' },
+  { label: 'Trades: work with us', href: '/trade-partners' },
   { label: 'About us', href: '/about' },
   { label: 'Contact', href: '/contact' },
 ]
@@ -108,7 +108,7 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-white/50 text-sm leading-relaxed max-w-xs">
-              Adelaide building services. Maintenance, repairs, renovations. One number, every trade.
+              Rental maintenance coordination for Adelaide. Tenants call us, property managers get one report every Friday.
             </p>
             <div className="mt-6 flex items-center gap-2">
               <span className="w-6 h-px bg-[#8a6e3f]" aria-hidden="true" />

@@ -33,20 +33,20 @@ const values = [
   {
     n: '03',
     title: 'Written quotes, clear timelines',
-    body: 'Written quotes within 2 business days, renovations included. Once you approve, we book a date and tell you, not a "when we can get to it."',
+    body: 'Anything over your approval limit comes to you as a written quote first. Once you approve, we book a date and tell you, not a "when we can get to it."',
   },
   {
     n: '04',
     title: 'Independent trades licensed in South Australia',
-    body: "Independent trades are licensed in South Australia for their own work. We organise repairs, maintenance and renovation work. Homeowners and businesses get a written quote before work starts. Before and after photos and one invoice from Briks for each finished job.",
+    body: "Independent trades are licensed in South Australia for their own work. Briks coordinates rental repairs and maintenance. Anything over your approval limit, and every homeowner job, is quoted in writing before work starts. Before and after photos and one invoice from Briks for each finished job.",
   },
 ]
 
 const subPages = [
   {
-    label: 'Tradesperson network',
-    blurb: 'Standards, vetting, payment terms, what gets a tradie removed.',
-    href: '/about/network',
+    label: 'Our trades',
+    blurb: 'Who does the work, and how they are checked.',
+    href: '/our-tradies',
   },
 ]
 

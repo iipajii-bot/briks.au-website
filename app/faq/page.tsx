@@ -1,58 +1,32 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
-import { ArrowRight, ArrowUpRight, Home, KeyRound, Building2, Briefcase, Wrench } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import PageHero from '@/components/sections/PageHero'
 import ImageBanner from '@/components/sections/ImageBanner'
 import FAQAccordion from '@/components/sections/FAQAccordion'
 import MovingBorder from '@/components/effects/MovingBorder'
-import { FAQ_GENERAL } from '@/lib/faqs'
+import { FAQ_GENERAL, FAQ_PROPERTY_MANAGERS, FAQ_LANDLORDS, FAQ_HOMEOWNERS, FAQ_TRADES } from '@/lib/faqs'
 import { SITE } from '@/lib/constants'
 import { IMAGES } from '@/lib/images'
 
 export const metadata: Metadata = {
-  title: 'FAQ — Briks Building Services Adelaide',
+  title: 'FAQ: Rental Maintenance Coordination in Adelaide | Briks',
   description:
-    'Answers to the questions Adelaide homeowners, landlords, property managers, businesses and tradies ask before working with Briks.',
+    'Answers for Adelaide property managers, agencies and landlords on how Briks coordinates rental repairs, approval limits, tenant access and the Friday report.',
   alternates: { canonical: '/faq' },
 }
 
-const subFaqs = [
-  {
-    icon: Home,
-    label: 'Homeowners',
-    blurb: 'Quotes, scheduling, payment, renovations.',
-    href: '/faq/homeowners',
-  },
-  {
-    icon: KeyRound,
-    label: 'Landlords',
-    blurb: 'Compliance repairs, end-of-lease repairs, urgent repairs.',
-    href: '/faq/landlords',
-  },
-  {
-    icon: Building2,
-    label: 'Property Managers',
-    blurb: 'Software, owner costs, approval limits, getting started.',
-    href: '/faq/property-managers',
-  },
-  {
-    icon: Briefcase,
-    label: 'Businesses',
-    blurb: 'Scheduled work, fit-outs, strata, compliance schedules.',
-    href: '/faq/businesses',
-  },
-  {
-    icon: Wrench,
-    label: 'Tradies',
-    blurb: 'Joining the network, payment terms, allocation rules.',
-    href: '/faq/trades',
-  },
+/** One FAQ page (18 Dec 2026): the old /faq/* sub-pages redirect to these anchors. */
+const sections = [
+  { id: 'property-managers', label: 'Property managers and agencies', items: FAQ_PROPERTY_MANAGERS },
+  { id: 'landlords', label: 'Self-managing landlords', items: FAQ_LANDLORDS },
+  { id: 'homeowners', label: 'Homeowners', items: FAQ_HOMEOWNERS },
+  { id: 'trades', label: 'Tradies joining Briks', items: FAQ_TRADES },
 ]
 
 const faqPageSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: FAQ_GENERAL.map(({ q, a }) => ({
+  mainEntity: [...FAQ_GENERAL, ...sections.flatMap((x) => x.items)].map(({ q, a }) => ({
     '@type': 'Question',
     name: q,
     acceptedAnswer: { '@type': 'Answer', text: a },
@@ -90,9 +64,8 @@ export default function FAQPage() {
         }
         subtitle={
           <>
-            The five questions every customer asks. For deeper answers tailored
-            to homeowners, landlords, agencies, businesses or tradies, jump
-            into the relevant FAQ below.
+            The questions property managers, landlords and homeowners ask
+            before sending Briks their first job, all on one page.
           </>
         }
       />
@@ -114,56 +87,26 @@ export default function FAQPage() {
         </div>
       </section>
 
-      {/* Sub-FAQ tiles */}
-      <section className="relative py-20 md:py-28 bg-[#ffffff] border-y border-[#e2ddd3]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-12">
-            <p className="eyebrow mb-6">
-              Specific questions
-            </p>
-            <h2
-              className="font-display text-4xl md:text-5xl leading-[1.05] tracking-[-0.02em] text-[#1a1a1a]"
-              style={{ fontWeight: 700 }}
-            >
-              Pick your{' '}
-              <span className="text-[#8a6e3f]">situation.</span>
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {subFaqs.map((s) => {
-              const Icon = s.icon
-              return (
-                <Link
-                  key={s.href}
-                  href={s.href}
-                  className="group block rounded-md border border-[#e2ddd3] bg-[#fafaf7] hover:border-[#8a6e3f]/50 transition-colors duration-300 p-6"
-                >
-                  <div className="flex items-start justify-between mb-5">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-sm border border-[#8a6e3f]/40 bg-[#ffffff]">
-                      <Icon size={18} className="text-[#8a6e3f]" aria-hidden />
-                    </div>
-                    <ArrowUpRight
-                      size={14}
-                      className="text-[#8a6e3f] opacity-0 group-hover:opacity-100 transition-opacity"
-                      aria-hidden
-                    />
-                  </div>
-                  <h3
-                    className="font-display text-xl text-[#1a1a1a] mb-2 tracking-[-0.01em]"
-                    style={{ fontWeight: 700 }}
-                  >
-                    {s.label}
-                  </h3>
-                  <p className="text-sm text-[#3a3735] leading-relaxed">
-                    {s.blurb}
-                  </p>
-                </Link>
-              )
-            })}
-          </div>
+      {/* Audience sections */}
+      <nav aria-label="FAQ sections" className="bg-[#ffffff] border-t border-[#e2ddd3]">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-wrap gap-2">
+          {sections.map((x) => (
+            <a key={x.id} href={`#${x.id}`} className="inline-flex min-h-[44px] items-center border border-[#d9d3c7] bg-[#fafaf7] px-4 text-[15px] text-[#1a1a1a] hover:border-[#1a1a1a]">
+              {x.label}
+            </a>
+          ))}
         </div>
-      </section>
+      </nav>
+      {sections.map((x, i) => (
+        <section key={x.id} id={x.id} aria-labelledby={`${x.id}-h`} className={`relative py-16 md:py-20 scroll-mt-24 ${i % 2 ? 'bg-[#fafaf7]' : 'bg-[#ffffff]'}`}>
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 id={`${x.id}-h`} className="font-display text-3xl md:text-4xl leading-[1.05] tracking-[-0.02em] text-[#1a1a1a] mb-8" style={{ fontWeight: 700 }}>
+              {x.label}
+            </h2>
+            <FAQAccordion items={x.items} />
+          </div>
+        </section>
+      ))}
 
       {/* Closer */}
       <section className="relative py-24 md:py-28 bg-[#fafaf7]">

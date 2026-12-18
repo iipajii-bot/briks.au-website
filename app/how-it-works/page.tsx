@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight, CheckCircle, Home, Building2, Briefcase, KeyRound } from 'lucide-react'
+import { ArrowRight, CheckCircle, Home, Building2, KeyRound } from 'lucide-react'
 import PageHero from '@/components/sections/PageHero'
 import ImageBanner from '@/components/sections/ImageBanner'
 import SpotlightCard from '@/components/effects/SpotlightCard'
@@ -67,12 +67,6 @@ const audiencePaths = [
     label: 'Property managers',
     body: 'Tenants call Briks. One invoice per job, paid from trust. A Friday report for the property manager.',
     href: '/for-property-managers',
-  },
-  {
-    icon: Briefcase,
-    label: 'Businesses',
-    body: 'One number for tenants, landlords, property managers, homeowners and businesses.',
-    href: '/for-businesses',
   },
 ]
 
@@ -145,10 +139,10 @@ export default function HowItWorksPage() {
         }
         subtitle={
           <>
-            Same flow for everyone — homeowner with a leaking shower, landlord
-            with a make-ready, agency with a maintenance work order, business
-            with a shopfront fit-out. The friction goes away. The work gets
-            done.
+            The same flow for every rental repair: a tenant reports it, Briks
+            books the right licensed trade, the property manager approves
+            anything over their limit, and the job closes with photos and one
+            invoice.
           </>
         }
       />

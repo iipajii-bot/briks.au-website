@@ -54,8 +54,9 @@ export default async function SuburbPage(props: { params: Params }) {
       {
         '@type': 'Service',
         '@id': `${url}#service`,
-        name: `Repairs and maintenance in ${s.name}`,
-        serviceType: 'Repair and maintenance coordination',
+        name: `Rental maintenance coordination in ${s.name}`,
+        serviceType: 'Rental maintenance coordination',
+        audience: { '@type': 'BusinessAudience', audienceType: 'Property managers, real estate agencies and landlords' },
         provider: { '@id': `${SITE.url}/#organization` },
         areaServed: { '@type': 'Place', name: place, address: { '@type': 'PostalAddress', addressLocality: s.name, addressRegion: 'SA', ...(s.postcode ? { postalCode: s.postcode } : {}), addressCountry: 'AU' } },
         description: p.metaDescription,
@@ -85,7 +86,7 @@ export default async function SuburbPage(props: { params: Params }) {
           <h1 className="font-display mt-4 max-w-[20ch] text-[clamp(36px,5.4vw,66px)] font-bold leading-[1] text-[#1a1a1a] [text-wrap:balance]">{p.h1}</h1>
           <p className={`${cls.lead} mt-6 max-w-[62ch]`}>{p.intro}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <CtaLink href="/contact">Tell us the job <Arrow /></CtaLink>
+            <CtaLink href="/for-agencies">How it works for agencies <Arrow /></CtaLink>
             {phone && <CtaLink href={sitePhoneHref()} variant="secondary">Call {phone}</CtaLink>}
           </div>
         </div>
@@ -94,8 +95,8 @@ export default async function SuburbPage(props: { params: Params }) {
       <section aria-labelledby="homes-h" className={ground.paper}>
         <div className={`${cls.wrap} ${cls.section} grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16`}>
           <div>
-            <p className={cls.eyebrow}>The houses</p>
-            <h2 id="homes-h" className={`${cls.h2} mt-4`}>What {s.name} homes need.</h2>
+            <p className={cls.eyebrow}>The rentals</p>
+            <h2 id="homes-h" className={`${cls.h2} mt-4`}>What {s.name} rentals need.</h2>
             <p className={`${cls.body} mt-5`}>{p.housing}</p>
           </div>
           <ol className="border-t border-[#e2ddd3]">
@@ -114,8 +115,8 @@ export default async function SuburbPage(props: { params: Params }) {
 
       <section aria-labelledby="trades-h" className={ground.soft}>
         <div className={`${cls.wrap} ${cls.section}`}>
-          <p className={cls.eyebrow}>Trades in {s.name}</p>
-          <h2 id="trades-h" className={`${cls.h2} mt-4 max-w-[22ch]`}>The trades these houses call for.</h2>
+          <p className={cls.eyebrow}>Repairs we coordinate in {s.name}</p>
+          <h2 id="trades-h" className={`${cls.h2} mt-4 max-w-[22ch]`}>The trades we book for these rentals.</h2>
           <ul className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-2">
             {p.trades.map((t) => (
               <li key={t.slug}>
@@ -128,7 +129,7 @@ export default async function SuburbPage(props: { params: Params }) {
           </ul>
           <div className="mt-12 border-t border-[#e2ddd3] pt-6">
             <p className="text-[14px] text-[#5a5650]">
-              Every trade in {s.name}, each done by an independent trade licensed in South Australia:
+              Every trade Briks books in {s.name}, each an independent trade licensed in South Australia:
             </p>
             <ul className="mt-3 flex flex-wrap gap-2">
               {TRADES.map((t) => (
@@ -146,14 +147,15 @@ export default async function SuburbPage(props: { params: Params }) {
       <section aria-labelledby="rent-h" className={ground.paper}>
         <div className={`${cls.wrap} ${cls.section} grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16`}>
           <div>
-            <p className={cls.eyebrow}>Rentals in {s.name}</p>
-            <h2 id="rent-h" className={`${cls.h2} mt-4`}>For landlords and property managers.</h2>
+            <p className={cls.eyebrow}>How it works in {s.name}</p>
+            <h2 id="rent-h" className={`${cls.h2} mt-4`}>For property managers and landlords.</h2>
+            <p className="mt-4 text-[13px] text-[#5a5650]">Updated 18 December 2026</p>
           </div>
           <div>
             <p className={cls.body}>{p.rentals}</p>
             <p className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
               <Link href="/for-landlords" className={cls.textLink}>Self-managing landlords</Link>
-              <Link href="/for-property-managers" className={cls.textLink}>Property managers</Link>
+              <Link href="/for-agencies" className={cls.textLink}>Agencies and property managers</Link>
               <Link href="/help" className={cls.textLink}>Tenant checklist</Link>
             </p>
           </div>
@@ -198,10 +200,10 @@ export default async function SuburbPage(props: { params: Params }) {
       <section className={ground.ink}>
         <div className={`${cls.wrap} ${cls.section} flex flex-col items-start justify-between gap-6 md:flex-row md:items-center`}>
           <h2 className="font-display max-w-[20ch] text-[clamp(28px,3.6vw,44px)] font-bold leading-[1.05] text-[#fafaf7]">
-            Got a job in {s.name}? Tell us what it is.
+            Manage rentals in {s.name}? Send us one job.
           </h2>
           <div className="flex flex-wrap gap-3">
-            <CtaLink href="/contact" variant="light">Get a written quote <Arrow /></CtaLink>
+            <CtaLink href="/contact" variant="light">Send us one job <Arrow /></CtaLink>
             {phone && (
               <a href={sitePhoneHref()} className="font-heading inline-flex min-h-[48px] items-center px-2 text-[15px] font-semibold text-[#fafaf7] underline underline-offset-4">
                 Call {phone}

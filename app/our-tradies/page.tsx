@@ -49,7 +49,7 @@ export default function OurTradiesPage() {
           </>
         }
         subtitle={
-          <>Briks doesn’t have an in-house trade team. We coordinate independent trades for repairs, maintenance and renovation work. The work is done by trades licensed in South Australia for their own work.</>
+          <>Briks doesn’t have an in-house trade team. We coordinate independent trades for rental repairs and maintenance. The work is done by trades licensed in South Australia for their own work.</>
         }
       />
 

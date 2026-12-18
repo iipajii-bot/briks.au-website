@@ -13,7 +13,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: '/services/home-inspection',
-        destination: '/services/pre-buy-inspection',
+        destination: '/services',
         permanent: true,
       },
       // /services is a real hub page again (app/services/page.tsx)
@@ -26,6 +26,20 @@ const nextConfig: NextConfig = {
       { source: '/guides/what-is-managed-maintenance-partner', destination: '/guides/outsourcing-property-maintenance', permanent: true },
       { source: '/compare/briks-vs-in-house-maintenance-coordinator', destination: '/compare/in-house-vs-outsourced-maintenance', permanent: true },
       { source: '/terms', destination: '/legal/terms', permanent: true },
+      // Site clean-up 18 Dec 2026: one page per topic, focus on rental maintenance coordination
+      { source: '/estimate', destination: '/contact', permanent: true },
+      { source: '/faq/property-managers', destination: '/faq#property-managers', permanent: true },
+      { source: '/faq/landlords', destination: '/faq#landlords', permanent: true },
+      { source: '/faq/homeowners', destination: '/faq#homeowners', permanent: true },
+      { source: '/faq/trades', destination: '/faq#trades', permanent: true },
+      { source: '/about/network', destination: '/our-tradies', permanent: true },
+      { source: '/maintenance', destination: '/services', permanent: true },
+      { source: '/services/general-maintenance', destination: '/services', permanent: true },
+      { source: '/services/preventative-maintenance', destination: '/services', permanent: true },
+      { source: '/services/pre-buy-inspection', destination: '/services', permanent: true },
+      { source: '/handyman', destination: '/services/handyman', permanent: true },
+      { source: '/services/roofing-gutters', destination: '/services/roofing', permanent: true },
+      { source: '/services/emergency-repairs', destination: '/emergency', permanent: true },
     ]
   },
   // Interactive "how a repair runs" demo is a static page in public/demo.
