@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { ArrowRight, MessageCircle, Phone } from 'lucide-react'
 import { whatsappHref, sitePhoneHref, sitePhone } from '@/lib/constants'
 
@@ -11,15 +12,24 @@ import { whatsappHref, sitePhoneHref, sitePhone } from '@/lib/constants'
  * Hidden on desktop (WhatsAppFAB serves the always-on slot there).
  *
  * Two slots:
- *   - Primary: "Get a quote" → /contact (form)
+ *   - Primary: "Send us one job" on agency pages, "Get a quote" → /contact elsewhere
  *   - Secondary: WhatsApp icon-only
  */
+/** Pages for agencies ask for one job; everywhere else asks for a quote. */
+const AGENCY_PAGES = ['/for-agencies', '/for-property-managers', '/how-it-works', '/areas']
+const ENQUIRY: Record<string, string> = { '/for-property-managers': '/for-property-managers#enquiry' }
+
 export default function StickyQuoteBar() {
+  const path = usePathname()
+  const forAgencies = path === '/' || AGENCY_PAGES.some((p) => path === p || path.startsWith(`${p}/`))
+  const href = forAgencies ? (ENQUIRY[path] ?? '/for-agencies#enquiry') : '/contact'
   const [show, setShow] = useState(false)
 
   useEffect(() => {
     const onScroll = () => {
-      setShow(window.scrollY > 480)
+      const form = document.getElementById('enquiry')?.getBoundingClientRect()
+      const onForm = !!form && form.top < window.innerHeight * 0.8 && form.bottom > 0
+      setShow(window.scrollY > 480 && !onForm)
     }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
@@ -37,11 +47,11 @@ export default function StickyQuoteBar() {
     >
       <div className="flex items-stretch gap-2 bg-[#1a1a1a] rounded-md shadow-[0_8px_32px_rgba(26,26,26,0.25)] overflow-hidden">
         <Link
-          href="/contact"
+          href={href}
           className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3.5 text-white text-sm"
           style={{ fontFamily: 'var(--font-inter-tight)', fontWeight: 600 }}
         >
-          Get a quote
+          {forAgencies ? 'Send us one job' : 'Get a quote'}
           <ArrowRight size={14} aria-hidden />
         </Link>
         {sitePhone() && (

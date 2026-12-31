@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Chooser from '@/components/site/Chooser'
+import Reviews from '@/components/site/Reviews'
 import LeadForm from '@/components/site/LeadForm'
 import CopyBlock from '@/components/site/CopyBlock'
 import QuickFixes from '@/components/site/QuickFixes'
@@ -102,7 +103,7 @@ export default async function ForLandlordsPage({ searchParams }: { searchParams:
         </div>
       </section>
 
-      <TradeStrip title="The licensed trades your rental needs, through one number." note="Independent trades, each licensed in South Australia for their work." />
+      <TradeStrip title="The licensed trades your rental needs, through one number." note="Independent trades, licensed in South Australia where the work needs it." />
 
       {/* STEPS */}
       <section aria-labelledby="how-h" className={ground.paper}>
@@ -111,6 +112,8 @@ export default async function ForLandlordsPage({ searchParams }: { searchParams:
           <Steps steps={STEPS} cols={4} />
         </div>
       </section>
+
+      <Reviews id="reviews-h" ids={['rakibul-google', 'sayek-google']} title="From landlords who stopped being the repair desk." className={ground.soft} />
 
       {/* FREE HELP FIRST */}
       <section aria-labelledby="fix-h" className={ground.warm}>

@@ -128,7 +128,7 @@ export type VetCheck = {
 export const VET_CHECKS: VetCheck[] = [
   {
     title: 'License + ticket verified',
-    body: "The work is done by independent trades licensed in South Australia for their own work.",
+    body: "The work is done by independent trades licensed in South Australia where the work needs it.",
   },
   {
     title: 'Licensed in South Australia for their trade',
@@ -136,7 +136,7 @@ export const VET_CHECKS: VetCheck[] = [
   },
   {
     title: 'Two-job trial',
-    body: 'New trades must be licensed in South Australia for their own work.',
+    body: 'New trades must be licensed in South Australia where the work needs it.',
   },
   {
     title: 'Customer feedback loop',

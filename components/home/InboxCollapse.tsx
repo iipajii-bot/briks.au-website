@@ -1,6 +1,7 @@
 'use client'
 
-import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, motion, useInView } from 'framer-motion'
+import { useCalmMotion } from '@/components/motion/useCalmMotion'
 import { useEffect, useRef, useState } from 'react'
 
 /**
@@ -21,7 +22,7 @@ const ease = [0.16, 1, 0.3, 1] as const
 export default function InboxCollapse() {
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { once: true, margin: '-160px' })
-  const reduced = useReducedMotion()
+  const reduced = useCalmMotion()
   const [withBriks, setWithBriks] = useState(false)
   const [touched, setTouched] = useState(false)
 

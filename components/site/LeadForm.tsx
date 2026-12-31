@@ -26,7 +26,7 @@ export default function LeadForm({
   submitLabel,
   defaults = {},
   successTitle = 'Thanks. We have your details.',
-  successBody = 'We will reply by phone or email, usually the same business day.',
+  successBody = 'We will reply by phone or email. We are open 7 days, 8am to 6pm.',
 }: {
   source: LeadSource
   fields: ReadonlyArray<Field>

@@ -67,7 +67,7 @@ export const FAQ_LANDLORDS: QA[] = [
   },
   {
     q: 'Are tradies licensed and insured?',
-    a: 'The trades Briks arranges are independent and licensed in South Australia for their own work. Briks is not a licensed builder, plumber, electrician or gas fitter. Ask each trade about their own insurance.',
+    a: 'The trades Briks arranges are independent and licensed in South Australia where the work needs it. Briks is not a licensed builder, plumber, electrician or gas fitter. Ask each trade about their own insurance.',
   },
 ]
 
@@ -128,7 +128,7 @@ export const FAQ_BUSINESSES: QA[] = [
 export const FAQ_TRADES: QA[] = [
   {
     q: 'How do tradies join Briks?',
-    a: 'Apply via the Trade Partners page. Trades must be licensed in South Australia for their own work. Briks coordinates rental repairs and maintenance.',
+    a: 'Apply via the Trade Partners page. Trades must be licensed in South Australia where the work needs it. Briks coordinates rental repairs and maintenance.',
   },
   {
     q: 'What does Briks pay tradies?',
@@ -144,6 +144,6 @@ export const FAQ_TRADES: QA[] = [
   },
   {
     q: 'What gets a tradie removed from the network?',
-    a: 'Trades must be licensed in South Australia for their own work.',
+    a: 'Trades must be licensed in South Australia where the work needs it.',
   },
 ]

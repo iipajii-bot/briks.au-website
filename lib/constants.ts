@@ -21,10 +21,11 @@ export const SITE = {
   whatsapp: '61449517367',
   whatsappDisplay: '+61 449 517 367',
   social: {
-    linkedin: 'https://www.linkedin.com/company/briks-building-services',
-    facebook: 'https://www.facebook.com/briksbuilding',
-    instagram: 'https://www.instagram.com/briksbuilding',
-    youtube: 'https://www.youtube.com/@briksbuilding',
+    // Empty = no page exists yet, so nothing links to it. Paste the address in once it is live.
+    linkedin: '',
+    facebook: '',
+    instagram: '',
+    youtube: '',
     // Google Business Profile (reviews). Bing Places syncs from it.
     google: 'https://www.google.com/maps/place/Briks+Building+Services/data=!4m7!3m6!1s0x67af86ca848dc0bd:0xac202540af493e3a!8m2!3d-35.000767!4d138.6111598!16s%2Fg%2F11zh0_22tr!19sChIJvcCNhMqGr2cROj5Jr0AlIKw',
   },
@@ -193,7 +194,7 @@ export const SERVICES: Service[] = [
       'Independent second-opinion reports',
     ],
     heroText:
-      "Buying a property? A building inspection before you commit can find hidden water damage, structural issues and electrical problems. Use the report to decide whether to buy, walk away or negotiate. Briks can organise repairs by independent trades licensed in South Australia for their own work, with a written quote before work starts.",
+      "Buying a property? A building inspection before you commit can find hidden water damage, structural issues and electrical problems. Use the report to decide whether to buy, walk away or negotiate. Briks can organise repairs by independent trades licensed in South Australia where the work needs it, with a written quote before work starts.",
     ctaText: 'Book an Inspection',
     whyBriks: [
       'Independent — no kickbacks from agents, builders, or vendors.',
@@ -267,7 +268,7 @@ export const SERVICES: Service[] = [
     whyBriks: [
       'Bundle multiple unrelated jobs into one visit, one invoice.',
       'Same tradie can cover plumbing, electrical, carpentry where licensing allows.',
-      'Independent trades, licensed in South Australia for their own work.',
+      'Independent trades, licensed in South Australia where the work needs it.',
       'Documented before/after so you have a record for landlords or your own files.',
     ],
     jobExamples: [
@@ -371,7 +372,7 @@ export const SERVICES: Service[] = [
     icon: 'Droplets',
     tagline: 'Plumbers licensed in South Australia for plumbing work.',
     description:
-      'Independent trades licensed in South Australia for their work. Hot water, taps, drains, waterproofing, blockages.',
+      'Independent trades licensed in South Australia where the work needs it. Hot water, taps, drains, waterproofing, blockages.',
     included: [
       'Tap, mixer, and fixture repairs',
       'Toilet repairs and replacements',
@@ -655,7 +656,7 @@ export const SERVICES: Service[] = [
     faqs: [
       {
         q: 'Waterproofing certificate — included?',
-        a: 'Briks organises wet-area work (bathroom, ensuite, laundry, balcony) by independent trades licensed in South Australia for their own work. AS 3740 is the waterproofing standard.',
+        a: 'Briks organises wet-area work (bathroom, ensuite, laundry, balcony) by independent trades licensed in South Australia where the work needs it. AS 3740 is the waterproofing standard.',
       },
       {
         q: 'Large-format tile?',
@@ -1064,7 +1065,7 @@ export const VALUE_PROPS = [
   {
     icon: 'ShieldCheck',
     title: 'Licensed Independent Trades',
-    body: "Every trade we arrange is licensed in South Australia for their own work. We organise the job and give you one invoice at the end.",
+    body: "The trades we arrange are licensed in South Australia where the work needs it. We organise the job and give you one invoice at the end.",
   },
   {
     icon: 'FileText',

@@ -1,6 +1,7 @@
 'use client'
 
-import { motion, useInView, useReducedMotion, type TargetAndTransition } from 'framer-motion'
+import { motion, useInView, type TargetAndTransition } from 'framer-motion'
+import { useCalmMotion } from '@/components/motion/useCalmMotion'
 import { useRef, type ReactNode, type CSSProperties } from 'react'
 
 type Variant = 'up' | 'left' | 'right' | 'fade' | 'scale'
@@ -34,7 +35,7 @@ export default function ScrollReveal({
 }: Props) {
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { once, margin: '-80px' })
-  const reduced = useReducedMotion()
+  const reduced = useCalmMotion()
 
   const from = variants[variant]
   const to: TargetAndTransition = { opacity: 1, x: 0, y: 0, scale: 1 }

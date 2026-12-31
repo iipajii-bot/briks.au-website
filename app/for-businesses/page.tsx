@@ -84,12 +84,12 @@ const COMPLIANCE = [
 
 const DELIVERABLES = [
   'Maintenance scheduling to help protect trading hours',
-  'Independent trades licensed in South Australia for their own work: refrigeration, electrical, gas and plumbing.',
+  'Independent trades licensed in South Australia where the work needs it: refrigeration, electrical, gas and plumbing.',
   'GST tax invoice in business name, Net 14 or Net 30 terms available',
   'Compliance register tracking — renewal dates, certificates, test logs',
   'Single point of contact across every trade involved in your premises',
   'Emergency repairs can be organised once it is safe.',
-  'Briks gives no workmanship warranty of its own. Work is done by independent trades licensed in South Australia for their own work.',
+  'Briks gives no workmanship warranty of its own. Work is done by independent trades licensed in South Australia where the work needs it.',
   'Photo evidence on every visit — useful for landlord makegood requests',
   'Ask the independent trade about public liability insurance.',
   'Site induction supported where your premises require it',
@@ -134,7 +134,7 @@ const FAQS = [
   },
   {
     q: 'Do the independent trades you coordinate carry public liability appropriate for commercial work?',
-    a: 'Briks is not insured. The independent trades are licensed in South Australia for their own work. Ask the relevant trade about its own insurance.',
+    a: 'Briks is not insured. The independent trades are licensed in South Australia where the work needs it. Ask the relevant trade about its own insurance.',
   },
 ]
 

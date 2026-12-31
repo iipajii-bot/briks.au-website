@@ -72,7 +72,7 @@ const howToSchema = {
   })),
 }
 
-const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Emergency building services dispatch', name: 'Adelaide repair help', description: 'Briks is an Adelaide business that organises repairs, maintenance and renovation work. Independent trades are licensed in South Australia for their own work.', provider: { '@id': `${SITE.url}/#organization` }, areaServed: { '@type': 'City', name: 'Adelaide' }, url: `${SITE.url}/emergency`, hoursAvailable: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '08:00', closes: '18:00' } }
+const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Emergency building services dispatch', name: 'Adelaide repair help', description: 'Briks is an Adelaide business that organises repairs, maintenance and renovation work. Independent trades are licensed in South Australia where the work needs it.', provider: { '@id': `${SITE.url}/#organization` }, areaServed: { '@type': 'City', name: 'Adelaide' }, url: `${SITE.url}/emergency`, hoursAvailable: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '08:00', closes: '18:00' } }
 
 export default function EmergencyPage() {
   return (
@@ -121,7 +121,7 @@ export default function EmergencyPage() {
               <h2 className="text-[#1a1a1a] text-3xl md:text-4xl lg:text-5xl tracking-[-0.02em] leading-[1.05] mb-6" style={{ fontFamily: 'var(--font-bricolage)', fontWeight: 600 }}>An immediate threat to property or safety.</h2>
               <div className="space-y-5 text-[#3a3735] text-base md:text-[17px] leading-relaxed">
                 <p>A genuine emergency is something that will cause further damage or safety risk if left until business hours. If anyone is in danger, call 000. Gas smell: leave the area, do not use switches or flames, call Australian Gas Networks on 1800 427 532. Power out or wires down: call SA Power Networks on 13 13 66. Burst pipe: turn water off at the meter if safe. Briks does not offer after-hours cover. It can organise repairs once it is safe.</p>
-                <p>Briks organises repairs through independent trades licensed in South Australia for their own work. Briks does not offer after-hours cover or emergency dispatch. Repairs can be organised once it is safe. Homeowners and businesses get a written quote before work starts. Before and after photos and one invoice from Briks for each finished job.</p>
+                <p>Briks organises repairs through independent trades licensed in South Australia where the work needs it. Briks does not offer after-hours cover or emergency dispatch. Repairs can be organised once it is safe. Homeowners and businesses get a written quote before work starts. Before and after photos and one invoice from Briks for each finished job.</p>
               </div>
             </div>
             <div className="lg:col-span-5">

@@ -54,12 +54,14 @@ const SocialIcon = ({ name }: { name: 'linkedin' | 'facebook' | 'instagram' | 'y
   }
 }
 
-const SOCIAL_LINKS: { url: string; name: 'linkedin' | 'facebook' | 'instagram' | 'youtube'; label: string }[] = [
+const ALL_SOCIAL_LINKS: { url: string; name: 'linkedin' | 'facebook' | 'instagram' | 'youtube'; label: string }[] = [
   { url: SITE.social.linkedin, name: 'linkedin', label: 'LinkedIn' },
   { url: SITE.social.facebook, name: 'facebook', label: 'Facebook' },
   { url: SITE.social.instagram, name: 'instagram', label: 'Instagram' },
   { url: SITE.social.youtube, name: 'youtube', label: 'YouTube' },
 ]
+/** Only pages that exist (lib/constants.ts). */
+const SOCIAL_LINKS = ALL_SOCIAL_LINKS.filter((l) => l.url)
 
 const serviceLinks = [
   { label: 'All services', href: '/services' },
@@ -88,7 +90,7 @@ export default function Footer() {
   return (
     <footer className="bg-[#1a1a1a] text-white">
       {/* Main footer */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Brand */}
           <div className="lg:col-span-1">
@@ -107,31 +109,33 @@ export default function Footer() {
                 BRIKS
               </span>
             </div>
-            <p className="text-white/50 text-sm leading-relaxed max-w-xs">
+            <p className="text-white/75 text-sm leading-relaxed max-w-xs">
               Rental maintenance coordination for Adelaide. Tenants call us, property managers get one report every Friday.
             </p>
             <div className="mt-6 flex items-center gap-2">
               <span className="w-6 h-px bg-[#8a6e3f]" aria-hidden="true" />
-              <span className="text-[#8a6e3f] text-xs font-medium tracking-wider uppercase">
+              <span className="text-[#b89868] text-xs font-medium tracking-wider uppercase">
                 Adelaide · Experienced tradies
               </span>
             </div>
 
             {/* Social icons */}
-            <div className="mt-6 flex items-center gap-2">
-              {SOCIAL_LINKS.map(({ url, name, label }) => (
-                <a
-                  key={label}
-                  href={url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="flex h-9 w-9 items-center justify-center rounded-md border border-white/10 text-white/50 hover:text-[#8a6e3f] hover:border-[#8a6e3f]/40 transition-colors"
-                >
-                  <SocialIcon name={name} />
-                </a>
-              ))}
-            </div>
+            {SOCIAL_LINKS.length > 0 && (
+              <div className="mt-6 flex items-center gap-2">
+                {SOCIAL_LINKS.map(({ url, name, label }) => (
+                  <a
+                    key={label}
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="flex h-9 w-9 items-center justify-center rounded-md border border-white/10 text-white/75 hover:text-[#d9c7a6] hover:border-[#8a6e3f]/40 transition-colors"
+                  >
+                    <SocialIcon name={name} />
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Services */}
@@ -142,12 +146,12 @@ export default function Footer() {
             >
               Services
             </h3>
-            <ul className="space-y-3">
+            <ul className="md:space-y-3">
               {serviceLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-white/50 hover:text-[#8a6e3f] text-sm transition-colors"
+                    className="inline-flex min-h-[44px] items-center text-white/75 hover:text-[#d9c7a6] text-sm transition-colors md:min-h-0"
                   >
                     {link.label}
                   </Link>
@@ -164,12 +168,12 @@ export default function Footer() {
             >
               Explore
             </h3>
-            <ul className="space-y-3">
+            <ul className="md:space-y-3">
               {companyLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-white/50 hover:text-[#8a6e3f] text-sm transition-colors"
+                    className="inline-flex min-h-[44px] items-center text-white/75 hover:text-[#d9c7a6] text-sm transition-colors md:min-h-0"
                   >
                     {link.label}
                   </Link>
@@ -186,12 +190,12 @@ export default function Footer() {
             >
               Contact
             </h3>
-            <ul className="space-y-4">
+            <ul className="space-y-1 md:space-y-4">
               {sitePhone() && (
                 <li>
                   <a
                     href={sitePhoneHref()}
-                    className="flex items-center gap-3 text-white/50 hover:text-[#8a6e3f] text-sm transition-colors"
+                    className="flex min-h-[44px] items-center gap-3 text-white/75 hover:text-[#d9c7a6] text-sm transition-colors md:min-h-0"
                   >
                     <Phone size={14} className="text-[#8a6e3f] shrink-0" />
                     {sitePhone()}
@@ -201,7 +205,7 @@ export default function Footer() {
               <li>
                 <a
                   href="mailto:admin@briks.au"
-                  className="flex items-center gap-3 text-white/50 hover:text-[#8a6e3f] text-sm transition-colors"
+                  className="flex min-h-[44px] items-center gap-3 text-white/75 hover:text-[#d9c7a6] text-sm transition-colors"
                 >
                   <Mail size={14} className="text-[#8a6e3f] shrink-0" />
                   admin@briks.au
@@ -214,22 +218,22 @@ export default function Footer() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 text-white/50 hover:text-[#8a6e3f] text-sm transition-colors"
+                  className="flex min-h-[44px] items-center gap-3 text-white/75 hover:text-[#d9c7a6] text-sm transition-colors"
                 >
                   <MessageCircle size={14} className="text-[#8a6e3f] shrink-0" />
                   WhatsApp · {SITE.whatsappDisplay}
                 </a>
               </li>
               <li>
-                <div className="flex items-start gap-3 text-white/50 text-sm">
+                <div className="flex items-start gap-3 text-white/75 text-sm">
                   <MapPin size={14} className="text-[#8a6e3f] shrink-0 mt-0.5" />
                   <span>Adelaide, SA<br />Australia</span>
                 </div>
               </li>
               <li className="pt-2">
-                <div className="text-white/35 text-xs">
+                <div className="text-white/65 text-xs">
                   <span className="block">7 days: 8am – 6pm, public holidays included</span>
-                  <span className="block text-[#8a6e3f]">Emergency? Call 000 first</span>
+                  <span className="block text-[#b89868]">Emergency? Call 000 first</span>
                 </div>
               </li>
             </ul>
@@ -239,16 +243,16 @@ export default function Footer() {
 
       {/* Bottom bar */}
       <div className="border-t border-white/7">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-white/35 text-xs">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-8 pt-5 pb-24 md:pb-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p className="text-white/65 text-xs">
             © {new Date().getFullYear()} {SITE.legalName}. ABN {SITE.abn}. All rights reserved.
           </p>
           <div className="flex items-center gap-4">
-            <Link href="/legal/privacy" className="text-white/35 hover:text-white/60 text-xs transition-colors">
+            <Link href="/legal/privacy" className="text-white/65 hover:text-white inline-flex min-h-[44px] items-center text-xs transition-colors">
               Privacy Policy
             </Link>
             <span className="text-white/20 text-xs" aria-hidden="true">|</span>
-            <Link href="/legal/terms" className="text-white/35 hover:text-white/60 text-xs transition-colors">
+            <Link href="/legal/terms" className="text-white/65 hover:text-white inline-flex min-h-[44px] items-center text-xs transition-colors">
               Terms
             </Link>
           </div>

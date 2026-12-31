@@ -1,26 +1,25 @@
-import HeroHeadline from '@/components/home/HeroHeadline'
-import LiveFridayReport from '@/components/home/LiveFridayReport'
-import Silk from '@/components/effects/Silk'
-import MovingBorder from '@/components/effects/MovingBorder'
-import TradesMarquee from '@/components/home/TradesMarquee'
-import TenantChat from '@/components/home/TenantChat'
-import JobJourney from '@/components/home/JobJourney'
-import InboxCollapse from '@/components/home/InboxCollapse'
-import ApprovalSlider from '@/components/home/ApprovalSlider'
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
-import { STEPS, CHANGES, STAYS, APPROVALS, FAQS } from '@/components/home/homeContent'
-import { SITE, sitePhone, sitePhoneHref } from '@/lib/constants'
+import ApprovalSort from '@/components/home/ApprovalSort'
+import ChasingBand from '@/components/home/ChasingBand'
+import FaultWall from '@/components/home/FaultWall'
+import HeroJob from '@/components/home/HeroJob'
+import JobDocket from '@/components/home/JobDocket'
+import LiveFridayReport from '@/components/home/LiveFridayReport'
+import { APPROVALS, CHANGES, FAQS, OBJECTIONS, STAYS, STEPS } from '@/components/home/homeContent'
+import { SITE, sitePhone, sitePhoneHref, whatsappHref } from '@/lib/constants'
+import { TESTIMONIALS } from '@/lib/testimonials'
 
 /*
- * Homepage: Briks Maintenance Line (Nov 2026 rebuild).
- * Layout: answer-first hero with the product (an example Friday report) on the right,
- * then one idea per section on alternating paper / warm panels. Server component, no client JS.
+ * Homepage (rebuilt Jan 2027 around real job photos).
+ * One idea a section, no layout used twice in a row, one button style, one pair of page edges.
+ * Photos in /public/jobs are real: one rental walk-through (Nov 2026) and one finished job (Dec 2026).
  * Every claim must stay true: no 24/7, no response guarantees, no licence claim for Briks itself.
  */
 
-const UPDATED = '2026-12-16'
-const UPDATED_LABEL = '16 December 2026'
+const UPDATED = '2027-01-01'
+const UPDATED_LABEL = '1 January 2027'
 
 export const metadata: Metadata = {
   title: { absolute: 'Briks Building Services | Adelaide Property Maintenance Coordination' },
@@ -52,7 +51,7 @@ const jsonLd = {
         'Adelaide property maintenance coordinator. Runs the Briks Maintenance Line, an outsourced maintenance desk for real estate agencies, and coordinates licensed trades for landlords and homeowners.',
       areaServed: { '@type': 'City', name: 'Adelaide' },
       founder: { '@type': 'Person', name: SITE.founderName, jobTitle: 'Founder' },
-      sameAs: [SITE.social.google, SITE.social.linkedin, SITE.social.facebook, SITE.social.instagram],
+      sameAs: [SITE.social.google, SITE.social.linkedin, SITE.social.facebook, SITE.social.instagram].filter(Boolean),
     },
     {
       '@type': 'ProfessionalService',
@@ -88,12 +87,12 @@ const jsonLd = {
       areaServed: { '@type': 'City', name: 'Adelaide' },
       audience: { '@type': 'BusinessAudience', audienceType: 'Real estate agencies and property managers' },
       description:
-        'Tenants report repairs to one Briks number. Briks triages urgency, books a licensed trade, arranges access, updates the tenant and property manager, checks the work and sends a weekly report with photos. Routine jobs under the agency approval limit go ahead; bigger jobs are quoted to the property manager and start only after written approval.',
+        'Tenants report repairs to one Briks number. Briks triages urgency, books the right trade, arranges access, updates the tenant and property manager, checks the work and sends a weekly report with photos. Routine jobs under the agency approval limit go ahead; bigger jobs are quoted to the property manager and start only after written approval.',
     },
     {
       '@type': 'FAQPage',
       '@id': `${SITE.url}/#faq`,
-      mainEntity: FAQS.map((f) => ({
+      mainEntity: [...OBJECTIONS, ...FAQS].map((f) => ({
         '@type': 'Question',
         name: f.q,
         acceptedAnswer: { '@type': 'Answer', text: f.a },
@@ -120,25 +119,31 @@ const jsonLd = {
   ],
 }
 
-const eyebrow = 'eyebrow'
-const h2 = 'font-display text-[clamp(30px,4vw,48px)] font-bold leading-[1.04] text-[#1a1a1a] [text-wrap:balance]'
 const wrap = 'mx-auto w-full max-w-[1200px] px-5 sm:px-8'
-const btnPrimary =
-  'font-heading inline-flex min-h-[48px] items-center justify-center gap-2 rounded-sm bg-[#1a1a1a] px-6 text-[15px] font-semibold text-[#fafaf7] transition-colors duration-200 hover:bg-[#6a5530] active:translate-y-px'
-const btnSecondary =
-  'font-heading inline-flex min-h-[48px] items-center justify-center gap-2 rounded-sm border border-[#c0bcb4] bg-white px-6 text-[15px] font-semibold text-[#1a1a1a] transition-colors duration-200 hover:border-[#1a1a1a] active:translate-y-px'
+const h2 = 'font-display m-0 text-[clamp(34px,4.6vw,60px)] font-bold leading-[1.02] text-[#1a1a1a] [text-wrap:balance]'
+const lead = 'text-[18px] leading-[1.65] text-[#3a3735]'
+const btnBase =
+  'group/btn font-heading inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-sm px-7 text-[16px] font-semibold transition-[background-color,border-color,transform] duration-150 hover:-translate-y-px active:translate-y-px'
+const btnPrimary = `${btnBase} bg-[#1a1a1a] text-[#fafaf7] hover:bg-[#6a5530]`
+const btnSecondary = `${btnBase} border border-[#a39b8b] text-[#1a1a1a] hover:border-[#1a1a1a]`
+const link =
+  'font-medium text-[#1a1a1a] underline decoration-[#a39b8b] decoration-1 underline-offset-[5px] transition-colors duration-150 hover:decoration-[#1a1a1a]'
 
 function Arrow() {
   return (
-    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" className="transition-transform duration-150 group-hover/btn:translate-x-[3px]">
       <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="square" />
     </svg>
   )
 }
 
+const review = (id: string) => TESTIMONIALS.find((t) => t.id === id)
+
 export default function HomePage() {
   const phone = sitePhone()
   const phoneHref = sitePhoneHref()
+  const khushi = review('khushi-google')
+  const others = [review('rakibul-google'), review('sayek-google')].filter((t) => t !== undefined)
 
   return (
     <>
@@ -147,298 +152,289 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
 
-      {/* HERO: the answer, then the product */}
-      <section aria-labelledby="hero-h" className="relative overflow-hidden border-b border-[#e2ddd3] bg-[#fafaf7]">
-        <Silk />
-        <div className={`${wrap} relative z-10 grid items-center gap-12 pb-16 pt-32 md:pb-20 md:pt-36 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16 lg:pb-24 lg:pt-36`}>
-          <div className="home-enter min-w-0">
-            <p className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-[14px] text-[#5a5650]">
-              <span>
-                Own your home?{' '}
-                <Link href="/for-homeowners" className="font-medium text-[#1a1a1a] underline decoration-[#c0bcb4] underline-offset-4 hover:decoration-[#8a6e3f]">
-                  Home repairs
+      {/* HERO */}
+      <section aria-labelledby="hero-h" className="bg-[#fafaf7]">
+        <div className={`${wrap} grid items-center gap-10 pb-14 pt-28 lg:min-h-[100svh] lg:grid-cols-12 lg:gap-12 lg:pb-10 lg:pt-[104px]`}>
+          <div className="min-w-0 lg:col-span-6 lg:pr-4">
+            <p className="home-enter m-0 text-[17px] font-medium text-[#6a5530]">Repair coordination for real estate agencies</p>
+            <h1 id="hero-h" className="font-display m-0 mt-4 text-[clamp(42px,5.2vw,76px)] font-bold leading-[0.95] text-[#1a1a1a]">
+              <span className="home-rise"><span>Tenants call us.</span></span>{' '}
+              <span className="home-rise home-rise--2"><span>We save you</span></span>{' '}
+              <span className="home-rise home-rise--3"><span>the chasing.</span></span>
+            </h1>
+            <div className="home-enter home-enter--slow">
+              <p className={`${lead} m-0 mt-7 max-w-[33rem]`}>
+                One Briks number for every tenant repair, 7 days, 8am to 6pm. We book the tradie, sort the access and keep
+                everyone updated. You approve anything over your limit and get one report every Friday.
+              </p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <Link href="/for-agencies#enquiry" className={btnPrimary}>
+                  Send us one job <Arrow />
                 </Link>
-              </span>
-              <span aria-hidden="true">·</span>
-              <span>
-                Self-managing landlord?{' '}
-                <Link href="/for-landlords" className="font-medium text-[#1a1a1a] underline decoration-[#c0bcb4] underline-offset-4 hover:decoration-[#8a6e3f]">
-                  Landlord repairs
-                </Link>
-              </span>
-            </p>
-            <p className={eyebrow}>Maintenance coordination for real estate agencies</p>
-            <HeroHeadline
-              id="hero-h"
-              className="font-display mt-5 text-[clamp(40px,6.2vw,76px)] font-bold leading-[0.98] text-[#1a1a1a] [text-wrap:balance]"
-            />
-            <p className="mt-6 max-w-[34rem] text-[18px] leading-[1.6] text-[#3a3735]">
-              <strong className="font-semibold text-[#1a1a1a]">Every repair handled, approved by you, and on one report every Friday.</strong> With Briks Maintenance Line, tenants
-              report every repair to one Briks number. We organise a licensed trade, book access, keep everyone updated and
-              review the work. Routine repairs under your limit go ahead, and bigger jobs wait for your written approval.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <MovingBorder href="/for-agencies#enquiry" variant="glow">
-                Send us one job <Arrow />
-              </MovingBorder>
-              <a href="#how" className={btnSecondary}>
-                Read the 5 steps
-              </a>
+                <a href="#how" className={btnSecondary}>
+                  See how a job runs
+                </a>
+              </div>
+              <p className="m-0 mt-7 text-[16px] text-[#5a5650]">
+                Not an agency? See{' '}
+                <Link href="/for-landlords" className={link}>landlord repairs</Link>{' '}
+                or{' '}
+                <Link href="/for-homeowners" className={link}>home repairs</Link>.
+              </p>
             </div>
           </div>
-          <div className="home-enter home-enter--late min-w-0">
+          <div className="min-w-0 lg:col-span-6">
+            <HeroJob />
+          </div>
+        </div>
+      </section>
+
+      {/* THE FAULT WALL: real photos, one rental */}
+      <section aria-labelledby="wall-h" className="bg-white">
+        <div className={`${wrap} py-20 md:py-28`}>
+          <div className="grid items-end gap-6 lg:grid-cols-12 lg:gap-12">
+            <h2 id="wall-h" className={`${h2} lg:col-span-7 lg:text-[54px]`}>
+              Nine repairs in one rental, and eight trades to book.
+            </h2>
+            <p className={`${lead} m-0 lg:col-span-5`}>
+              These are from one real walk-through in Adelaide. For you that&rsquo;s eight people to find, book and chase. For
+              your tenant and your team, it&rsquo;s one number.
+            </p>
+          </div>
+          <FaultWall />
+        </div>
+      </section>
+
+      <ChasingBand />
+
+      {/* HOW IT WORKS */}
+      <section id="how" aria-labelledby="how-h" className="scroll-mt-20 bg-[#f3efe5]">
+        <div className={`${wrap} py-20 md:py-28`}>
+          <h2 id="how-h" className={`${h2} max-w-[18ch]`}>
+            One dripping tap, from the first text to Friday.
+          </h2>
+          <JobDocket steps={STEPS} />
+        </div>
+      </section>
+
+      {/* ONE REAL JOB: facts from the ops record and invoice. No address, agency, tradie or price. */}
+      <section aria-labelledby="story-h" className="bg-[#1a1a1a] text-[#fafaf7]">
+        <div className="grid lg:grid-cols-2">
+          <div className="grid grid-cols-2 gap-[3px] lg:grid-cols-1 lg:grid-rows-2 xl:grid-cols-2 xl:grid-rows-1">
+            {[
+              { src: '/jobs/dishwasher-pulled-out.jpg', tag: 'Before', alt: 'The broken dishwasher pulled out of the kitchen bench, its insulation showing' },
+              { src: '/jobs/dishwasher-fitted.jpg', tag: 'After', alt: 'A stainless steel dishwasher fitted under the bench of the same kitchen' },
+            ].map((p) => (
+              <div key={p.tag} className="relative aspect-[4/5] overflow-hidden lg:aspect-auto lg:min-h-[340px] xl:min-h-[640px]">
+                <Image src={p.src} alt={p.alt} fill sizes="(min-width: 1280px) 25vw, 50vw" className="object-cover" />
+                <span className="font-heading absolute bottom-0 left-0 bg-[#fafaf7] px-4 py-2 text-[15px] font-semibold text-[#1a1a1a]">{p.tag}</span>
+              </div>
+            ))}
+          </div>
+          <div className="flex flex-col justify-center px-5 py-16 sm:px-8 lg:max-w-[600px] lg:py-24 lg:pl-16 lg:pr-8">
+            <h2 id="story-h" className="font-display m-0 text-[clamp(34px,4.2vw,56px)] font-bold leading-[1.02] [text-wrap:balance]">
+              A brand new dishwasher was the easy answer.
+            </h2>
+            <div className="mt-7 flex flex-col gap-5 text-[18px] leading-[1.7] text-[#e7e1d3]">
+              <p className="m-0">
+                December 2026, a rental in Parafield Gardens. The pump had gone. The agency and the owner asked if there was
+                a more affordable option than buying new.
+              </p>
+              <p className="m-0">
+                We suggested a working second-hand one, same brand as the old one. We sent the job out two minutes after
+                we logged it, and it was finished that day.
+              </p>
+              <p className="m-0 font-medium text-[#fafaf7]">Fix the problem the property has, not the biggest one we could sell.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* THE REPORT, and who decides what */}
+      <section aria-labelledby="control-h" className="bg-white">
+        <div className={`${wrap} grid items-start gap-12 py-20 md:py-28 lg:grid-cols-12`}>
+          <div className="min-w-0 lg:col-span-6">
+            <h2 id="control-h" className={h2}>The whole week in one Friday report.</h2>
+            <p className={`${lead} m-0 mt-6 max-w-[33rem]`}>
+              One email with every job: what broke, who fixed it, the photos, and the few things that need you.
+            </p>
+            <div className="mt-10 grid gap-8 sm:grid-cols-2">
+              {[
+                { title: 'Off your desk', items: CHANGES },
+                { title: 'Still yours', items: STAYS },
+              ].map((col) => (
+                <div key={col.title}>
+                  <h3 className="font-display m-0 text-[22px] font-bold text-[#1a1a1a]">{col.title}</h3>
+                  <ul className="m-0 mt-3 list-none space-y-3 p-0 text-[16px] leading-[1.55] text-[#3a3735]">
+                    {col.items.map((it) => <li key={it}>{it}</li>)}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="min-w-0 pt-10 lg:col-span-6 lg:pl-6 lg:pt-12">
             <LiveFridayReport />
           </div>
         </div>
       </section>
 
-      <TradesMarquee />
-
-      {/* DEFINITION: extractable answer for AI and people */}
-      <section aria-labelledby="what-h" className="bg-white">
-        <div className={`${wrap} grid items-center gap-14 py-20 md:grid-cols-12 md:py-28`}>
-          <div className="md:col-span-7">
-            <p className={eyebrow}>What it is</p>
-            <h2 id="what-h" className={`${h2} mt-4`}>
-              An outsourced maintenance desk, run from Adelaide.
-            </h2>
-            <p className="mt-6 max-w-[38rem] text-[18px] leading-[1.65] text-[#3a3735]">
-              An outsourced maintenance desk takes tenant repair requests off property managers. Tenants contact Briks
-              directly. We work out how urgent each job is, book a licensed trade, arrange access, keep the tenant and
-              property manager updated and check the finished work. Your agency keeps its owners and its approval limits.
-            </p>
-          <dl className="m-0 mt-10 grid max-w-[38rem] content-start gap-0 sm:grid-cols-2 sm:gap-x-8">
-            {[
-              ['Who it is for', 'Real estate agencies and their property managers'],
-              ['Where', 'The Adelaide metropolitan area'],
-              ['Who does the work', 'Independent trades licensed in South Australia'],
-              ['Approvals', 'Under your limit it goes ahead; over it, only with your written yes'],
-            ].map(([k, v]) => (
-              <div key={k} className="border-t border-[#e2ddd3] py-4">
-                <dt className="font-heading text-[12px] font-semibold uppercase tracking-[0.16em] text-[#5a5650]">{k}</dt>
-                <dd className="m-0 mt-1 text-[16px] font-medium text-[#1a1a1a]">{v}</dd>
-              </div>
-            ))}
-          </dl>
-          </div>
-          <div className="md:col-span-5">
-            <TenantChat />
-          </div>
-        </div>
-      </section>
-
-      {/* HOW IT WORKS: a real sequence, so it is numbered */}
-      <section id="how" aria-labelledby="how-h" className="scroll-mt-24 bg-[#f3efe5]">
-        <div className={`${wrap} py-20 md:py-28`}>
-          <div className="max-w-[44rem]">
-            <p className={eyebrow}>How it works</p>
-            <h2 id="how-h" className={`${h2} mt-4`}>
-              From the tenant&rsquo;s call to the Friday report.
-            </h2>
-          </div>
-          <JobJourney steps={STEPS} />
-          <p className="mt-10 max-w-[44rem] text-[16px] leading-relaxed text-[#3a3735]">
-            <strong className="font-semibold text-[#1a1a1a]">Over your approval limit?</strong> We send you a quote first
-            and nothing starts until you or the owner say yes.
-          </p>
-        </div>
-      </section>
-
-      {/* CONTROL: what changes, what stays */}
-      <section aria-labelledby="control-h" className="bg-white">
-        <div className={`${wrap} py-20 md:py-28`}>
-          <div className="grid gap-14 md:grid-cols-12">
-          <div className="md:col-span-6">
-          <p className={eyebrow}>Your agency stays in charge</p>
-          <h2 id="control-h" className={`${h2} mt-4 max-w-[40rem]`}>
-            We take the running around. You keep the decisions.
-          </h2>
-          <div className="mt-12 grid gap-10">
-            {[
-              { title: 'What changes for your property managers', items: CHANGES },
-              { title: 'What stays yours', items: STAYS },
-            ].map((col) => (
-              <div key={col.title}>
-                <h3 className="font-heading border-b border-[#1a1a1a] pb-3 text-[18px] font-bold text-[#1a1a1a]">{col.title}</h3>
-                <ul className="m-0 list-none p-0">
-                  {col.items.map((it) => (
-                    <li key={it} className="flex gap-3 border-b border-[#e2ddd3] py-4 text-[16px] leading-relaxed text-[#3a3735]">
-                      <span aria-hidden="true" className="mt-[11px] h-[2px] w-3 shrink-0 bg-[#8a6e3f]" />
-                      {it}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-          </div>
-          <div className="md:col-span-6 md:pt-4">
-            <InboxCollapse />
-          </div>
-          </div>
-        </div>
-      </section>
-
       {/* APPROVALS */}
-      <section aria-labelledby="approvals-h" className="border-t border-[#e2ddd3] bg-[#fafaf7]">
-        <div className={`${wrap} grid gap-10 py-20 md:grid-cols-12 md:py-28`}>
-          <div className="md:col-span-5">
-            <p className={eyebrow}>How approvals work</p>
-            <h2 id="approvals-h" className={`${h2} mt-4`}>
-              Small jobs move. Big jobs wait for your yes.
-            </h2>
-            <p className="mt-6 max-w-[30rem] text-[17px] leading-relaxed text-[#3a3735]">
-              You set the limit once. Anything over it comes to you as a quote by email and a phone call, and nothing
-              starts until you approve it in writing.
-            </p>
-          <dl className="m-0 mt-10">
-            {APPROVALS.map((p) => (
-              <div key={p.q} className="grid gap-1 border-t border-[#e2ddd3] py-5 last:border-b sm:grid-cols-[13rem_minmax(0,1fr)] sm:gap-6 md:grid-cols-1 md:gap-1 lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-6">
-                <dt className="font-heading text-[15px] font-semibold text-[#1a1a1a]">{p.q}</dt>
-                <dd className="m-0 text-[15px] leading-relaxed text-[#3a3735]">{p.a}</dd>
+      <section aria-labelledby="approvals-h" className="bg-[#ebe4d4]">
+        <div className={`${wrap} py-20 md:py-28`}>
+          <div className="grid items-end gap-6 lg:grid-cols-12 lg:gap-12">
+            <h2 id="approvals-h" className={`${h2} lg:col-span-7`}>Small jobs move. Big jobs wait for your yes.</h2>
+            <p className={`${lead} m-0 lg:col-span-5`}>Set your limit once. Drag it and watch which jobs would come to you first.</p>
+          </div>
+          <ApprovalSort />
+          <dl className="m-0 mt-12 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
+            {APPROVALS.map((a) => (
+              <div key={a.q}>
+                <dt className="font-heading text-[17px] font-semibold text-[#1a1a1a]">{a.q}</dt>
+                <dd className="m-0 mt-1.5 text-[16px] leading-[1.55] text-[#3a3735]">{a.a}</dd>
               </div>
             ))}
           </dl>
-          </div>
-          <div className="md:col-span-6 md:col-start-7">
-            <ApprovalSlider />
-          </div>
         </div>
       </section>
 
-      {/* START SMALL */}
-      <section aria-labelledby="start-h" className="bg-[#1a1a1a] text-[#fafaf7]">
-        <div className={`${wrap} grid items-end gap-12 py-20 md:grid-cols-12 md:py-28`}>
-          <div className="md:col-span-6">
-            <p className="eyebrow text-[#b89868]!">The first step</p>
-            <h2 id="start-h" className="font-display mt-4 text-[clamp(30px,4vw,48px)] font-bold leading-[1.04] [text-wrap:balance]">
-              Send us one job. Judge us on that.
-            </h2>
-            <p className="mt-6 max-w-[32rem] text-[17px] leading-relaxed text-[#d6d0c4]">
-              Your next repair is the test. We arrange it, you approve it as normal, and you judge us on
-              how it went. If we don&rsquo;t make it easier, you&rsquo;ve lost nothing. No contract, nothing to install.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link
-                href="/for-agencies#enquiry"
-                className="font-heading inline-flex min-h-[48px] items-center justify-center gap-2 rounded-sm bg-[#fafaf7] px-6 text-[15px] font-semibold text-[#1a1a1a] transition-colors duration-200 hover:bg-[#ebe4d4] active:translate-y-px"
-              >
-                Book a 15-minute call <Arrow />
-              </Link>
-              <Link
-                href="/for-property-managers"
-                className="font-heading inline-flex min-h-[48px] items-center justify-center rounded-sm border border-[#5a5650] px-6 text-[15px] font-semibold text-[#fafaf7] transition-colors duration-200 hover:border-[#fafaf7]"
-              >
-                I&rsquo;m a property manager
-              </Link>
+      {/* REVIEWS: word for word from lib/testimonials.ts, typos included */}
+      {khushi ? (
+        <section id="reviews" aria-labelledby="reviews-h" className="scroll-mt-20 bg-white">
+          <div className={`${wrap} py-20 md:py-28`}>
+            <h2 id="reviews-h" className="font-heading m-0 text-[24px] font-semibold text-[#6a5530] md:text-[28px]">Google reviews, word for word</h2>
+            <figure className="m-0 mt-6">
+              <blockquote className="font-display m-0 text-[clamp(25px,3.1vw,42px)] font-semibold leading-[1.2] text-[#1a1a1a] [text-wrap:pretty]">
+                {khushi.body}
+              </blockquote>
+              <figcaption className="mt-6 text-[17px] text-[#5a5650]">
+                <span className="font-semibold text-[#1a1a1a]">{khushi.author}</span>, {khushi.role}
+              </figcaption>
+            </figure>
+            <div className="mt-14 grid gap-10 md:grid-cols-2 md:gap-14">
+              {others.map((t) => (
+                <figure key={t.id} className="m-0">
+                  <blockquote className="m-0 text-[17px] leading-[1.65] text-[#3a3735]">{t.body}</blockquote>
+                  <figcaption className="mt-4 text-[16px] text-[#5a5650]">
+                    <span className="font-semibold text-[#1a1a1a]">{t.author}</span>, {t.role}
+                  </figcaption>
+                </figure>
+              ))}
             </div>
+            <a href={khushi.sourceUrl} target="_blank" rel="noopener noreferrer" className={`${link} mt-10 inline-flex min-h-[44px] items-center text-[17px]`}>
+              Check them on Google
+            </a>
           </div>
-          <ol className="m-0 list-none p-0 md:col-span-5 md:col-start-8">
-            {[
-              ['Day 1', 'We agree your approval limit, after-hours rules and any preferred trades.'],
-              ['Day 2', 'Your property manager sends tenants the email we wrote.'],
-              ['Every Friday', 'A report of every job, with photos.'],
-              ['Day 30', 'We sit down with the numbers. You decide what happens next.'],
-            ].map(([d, t]) => (
-              <li key={d} className="grid grid-cols-[7.5rem_minmax(0,1fr)] gap-4 border-t border-[#3a3733] py-4 last:border-b">
-                <span className="font-heading text-[14px] font-semibold text-[#b89868]">{d}</span>
-                <span className="text-[15px] leading-relaxed text-[#e7e1d3]">{t}</span>
-              </li>
-            ))}
-          </ol>
+        </section>
+      ) : null}
+
+      {/* DOUBTS: the heading takes the first cell, the five answers fill the rest */}
+      <section aria-labelledby="doubts-h" className="bg-[#f3efe5]">
+        <div className={`${wrap} grid gap-x-14 gap-y-12 py-20 md:grid-cols-2 md:py-28 lg:grid-cols-3`}>
+          <h2 id="doubts-h" className={h2}>Five fair doubts about using Briks</h2>
+          {OBJECTIONS.map((o) => (
+            <div key={o.q}>
+              <h3 className="font-display m-0 text-[24px] font-bold leading-[1.15] text-[#1a1a1a]">&ldquo;{o.q}&rdquo;</h3>
+              <p className="m-0 mt-3 text-[16px] leading-[1.65] text-[#3a3735]">{o.a}</p>
+            </div>
+          ))}
         </div>
       </section>
 
-      {/* OTHER AUDIENCES: rows, not a card grid */}
+      {/* OTHER AUDIENCES */}
       <section aria-labelledby="others-h" className="bg-white">
         <div className={`${wrap} py-20 md:py-28`}>
-          <p className={eyebrow}>Not an agency?</p>
-          <h2 id="others-h" className={`${h2} mt-4 max-w-[40rem]`}>
-            The same desk, for landlords, property managers and homeowners.
-          </h2>
-          <ul className="m-0 mt-12 list-none p-0">
-            {[
-              {
-                who: 'Self-managing landlords',
-                line: 'Keep managing it yourself. Your tenants report repairs straight to us, and you approve anything over your limit.',
-                href: '/for-landlords',
-                cta: 'Repairs for landlords',
-              },
-              {
-                who: 'Property managers',
-                line: 'Want this for your portfolio? Work out your own numbers and get a ready email to take to your principal.',
-                href: '/for-property-managers',
-                cta: 'Bring it to your agency',
-              },
-              {
-                who: 'Homeowners',
-                line: 'A leak, a sticking door, new floors. Tell us the job and get a written quote before any work starts.',
-                href: '/for-homeowners',
-                cta: 'Get a written quote',
-              },
-            ].map((r) => (
-              <li key={r.who} className="border-t border-[#e2ddd3] last:border-b">
-                <Link
-                  href={r.href}
-                  className="group grid gap-2 py-7 md:grid-cols-12 md:items-center md:gap-8"
-                >
-                  <span className="font-display text-[26px] font-bold leading-tight text-[#1a1a1a] md:col-span-4">{r.who}</span>
-                  <span className="text-[16px] leading-relaxed text-[#3a3735] md:col-span-5">{r.line}</span>
-                  <span className="font-heading inline-flex items-center gap-2 text-[15px] font-semibold text-[#6a5530] transition-transform duration-200 group-hover:translate-x-1 md:col-span-3 md:justify-end">
-                    {r.cta} <Arrow />
+          <h2 id="others-h" className={`${h2} max-w-[25ch]`}>For landlords, property managers and homeowners.</h2>
+          <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:gap-12">
+            <Link href="/for-landlords" className="group/btn block lg:col-span-7">
+              <span className="relative block aspect-[4/3] overflow-hidden rounded-sm lg:aspect-[3/2]">
+                <Image src="/stock/about-hero.jpg" alt="A bluestone Adelaide villa with an iron lace verandah" fill sizes="(min-width: 1024px) 660px, 100vw" className="object-cover transition-transform duration-500 group-hover/btn:scale-[1.025]" />
+              </span>
+              <span className="font-display mt-5 block text-[28px] font-bold leading-tight text-[#1a1a1a] md:text-[30px] [&_svg]:ml-1 [&_svg]:inline-block">Self-managing landlords <Arrow /></span>
+              <span className="mt-2 block max-w-[34rem] text-[17px] leading-[1.6] text-[#3a3735]">
+                Keep managing it yourself. Your tenants report repairs straight to us, and you approve anything over your limit.
+              </span>
+            </Link>
+            <div className="grid content-between gap-8 lg:col-span-5">
+              {[
+                { href: '/for-property-managers', who: 'Property managers', img: '/stock/faq.jpg', alt: 'A manila folder and a pen on a desk beside a mug of coffee', line: 'Work out your own numbers and get a ready email to take to your principal.' },
+                { href: '/for-homeowners', who: 'Homeowners', img: '/stock/plumbing.jpg', alt: 'A brass pipe trap under a basin being tightened with a wrench', line: 'A leak, a sticking door, new floors. Get a written quote before any work starts.' },
+              ].map((a) => (
+                <Link key={a.href} href={a.href} className="group/btn grid grid-cols-[116px_minmax(0,1fr)] items-center gap-5 sm:grid-cols-[230px_minmax(0,1fr)] sm:gap-6 lg:grid-cols-[150px_minmax(0,1fr)] xl:grid-cols-[230px_minmax(0,1fr)]">
+                  <span className="relative block aspect-square overflow-hidden rounded-sm">
+                    <Image src={a.img} alt={a.alt} fill sizes="(min-width: 640px) 360px, 180px" className="object-cover transition-transform duration-500 group-hover/btn:scale-[1.025]" />
+                  </span>
+                  <span>
+                    <span className="font-display block text-[24px] font-bold leading-tight text-[#1a1a1a] [&_svg]:ml-1 [&_svg]:inline-block">{a.who} <Arrow /></span>
+                    <span className="mt-2 block text-[16px] leading-[1.6] text-[#3a3735]">{a.line}</span>
                   </span>
                 </Link>
-              </li>
-            ))}
-          </ul>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
       {/* FAQ: native details, FAQPage schema above */}
-      <section aria-labelledby="faq-h" className="border-t border-[#e2ddd3] bg-[#fafaf7]">
-        <div className={`${wrap} grid gap-10 py-20 md:grid-cols-12 md:py-28`}>
-          <div className="md:col-span-4">
-            <p className={eyebrow}>Questions principals ask</p>
-            <h2 id="faq-h" className={`${h2} mt-4`}>Before you book a call.</h2>
-            <p className="mt-6 text-[14px] text-[#5a5650]">
-              Updated <time dateTime={UPDATED}>{UPDATED_LABEL}</time>.
+      <section aria-labelledby="faq-h" className="bg-[#fafaf7]">
+        <div className={`${wrap} grid gap-8 py-20 md:py-24 lg:grid-cols-12`}>
+          <div className="self-start lg:sticky lg:top-28 lg:col-span-4">
+            <h2 id="faq-h" className="font-display m-0 text-[clamp(30px,3.4vw,42px)] font-bold leading-[1.05] text-[#1a1a1a]">Questions principals ask</h2>
+            <p className="m-0 mt-4 text-[15px] text-[#3a3735]">
+              Updated <time dateTime={UPDATED}>{UPDATED_LABEL}</time>
             </p>
           </div>
-          <div className="md:col-span-7 md:col-start-6">
+          <div className="lg:col-span-8">
             {FAQS.map((f) => (
-              <details key={f.q} className="group border-t border-[#e2ddd3] last:border-b">
-                <summary className="font-heading flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-6 py-4 text-[17px] font-semibold text-[#1a1a1a] [&::-webkit-details-marker]:hidden">
+              <details key={f.q} className="group border-b border-[#d8d0bf] first:border-t">
+                <summary className="font-heading flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-6 py-4 text-[18px] font-semibold text-[#1a1a1a] transition-colors duration-150 hover:text-[#6a5530] [&::-webkit-details-marker]:hidden">
                   {f.q}
-                  <span aria-hidden="true" className="text-[22px] font-normal text-[#8a6e3f] transition-transform duration-200 group-open:rotate-45">+</span>
+                  <span aria-hidden="true" className="text-[24px] font-normal text-[#6a5530] transition-transform duration-200 group-open:rotate-45">+</span>
                 </summary>
-                <p className="m-0 max-w-[40rem] pb-6 text-[16px] leading-relaxed text-[#3a3735]">{f.a}</p>
+                <p className="m-0 max-w-[42rem] pb-6 text-[17px] leading-[1.65] text-[#3a3735]">{f.a}</p>
               </details>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CLOSE */}
-      <section aria-labelledby="close-h" className="bg-white">
-        <div className={`${wrap} flex flex-col gap-8 py-20 md:flex-row md:items-end md:justify-between md:py-24`}>
-          <div className="max-w-[40rem]">
-            <h2 id="close-h" className={h2}>
-              Your next repair, start to finish. Judge us on that.
-            </h2>
-            <p className="mt-5 text-[17px] leading-relaxed text-[#3a3735]">
-              A 15-minute call: we go through your approval limits, after-hours rules and preferred trades. You get a sample
-              Friday report and the email that tells tenants the new number. No obligation.
-            </p>
+      {/* CLOSE: the stuck latch asks the question */}
+      <section aria-labelledby="close-h" className="bg-[#ebe4d4]">
+        <div className="grid lg:grid-cols-2">
+          <div className="relative order-1 aspect-[5/4] lg:order-2 lg:aspect-auto lg:min-h-[720px]">
+            <Image src="/jobs/latch.jpg" alt="A hand on a loose door knob, the latch worn out and the timber split around it" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover object-[50%_45%]" />
           </div>
-          <div className="flex flex-col gap-3 sm:flex-row md:shrink-0">
-            <Link href="/for-agencies#enquiry" className={btnPrimary}>
-              Book a 15-minute call <Arrow />
-            </Link>
-            {phone ? (
-              <a href={phoneHref} className={btnSecondary}>
-                Call {phone}
-              </a>
-            ) : null}
+          <div className="order-2 flex items-center lg:order-1 lg:justify-end">
+            <div className="w-full px-5 py-16 sm:px-8 lg:max-w-[600px] lg:py-24 lg:pr-14">
+              <h2 id="close-h" className={h2}>Which job has been stuck the longest?</h2>
+              <p className={`${lead} m-0 mt-6`}>
+                Send us just that one, and judge us on it. If we don&rsquo;t make it easier, you&rsquo;ve lost nothing. No
+                contract, nothing to install.
+              </p>
+              <ol className="m-0 mt-8 list-none space-y-3 p-0">
+                {[
+                  ['First', 'You send the job and tell us your approval limit.'],
+                  ['Then', 'We ring the tenant, book the trade and keep you posted.'],
+                  ['Friday', 'It\u2019s on your report, with photos.'],
+                  ['If it worked', 'Send the next one, or give your tenants the Briks number. We write the email.'],
+                ].map(([d, t]) => (
+                  <li key={d} className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-4 text-[17px] leading-[1.5]">
+                    <span className="font-semibold text-[#6a5530]">{d}</span>
+                    <span className="text-[#1a1a1a]">{t}</span>
+                  </li>
+                ))}
+              </ol>
+              <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+                <Link href="/for-agencies#enquiry" className={btnPrimary}>Send us one job <Arrow /></Link>
+                {phone ? <a href={phoneHref} className={btnSecondary}>Call {phone}</a> : null}
+              </div>
+              <p className="m-0 mt-6 text-[16px] leading-relaxed text-[#3a3735]">
+                7 days, 8am to 6pm, public holidays included. Or{' '}
+                <a href={whatsappHref("Hi Briks, I'd like to send you a job. Quick details:")} target="_blank" rel="noopener noreferrer" className={link}>
+                  message us on WhatsApp
+                </a>
+                .
+              </p>
+            </div>
           </div>
         </div>
       </section>

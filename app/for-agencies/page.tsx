@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import FridayReport from '@/components/home/FridayReport'
 import JobTimeline from '@/components/home/JobTimeline'
-import { STEPS, CHANGES, STAYS, FAQS } from '@/components/home/homeContent'
+import { STEPS, CHANGES, STAYS, FAQS, OBJECTIONS } from '@/components/home/homeContent'
+import Reviews from '@/components/site/Reviews'
 import LeadForm from '@/components/site/LeadForm'
 import QuickFixes from '@/components/site/QuickFixes'
 import TimeBackCalculator from '@/components/site/TimeBackCalculator'
@@ -70,7 +71,7 @@ export default async function ForAgenciesPage({ searchParams }: { searchParams: 
         areaServed: { '@type': 'City', name: 'Adelaide' },
         audience: { '@type': 'BusinessAudience', audienceType: 'Real estate agencies' },
       },
-      faqJsonLd(`${SITE.url}/for-agencies#faq`, AGENCY_FAQS),
+      faqJsonLd(`${SITE.url}/for-agencies#faq`, [...OBJECTIONS, ...AGENCY_FAQS]),
     ],
   }
 
@@ -95,7 +96,7 @@ export default async function ForAgenciesPage({ searchParams }: { searchParams: 
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <CtaLink href="#enquiry">
-                Book a 15-minute call <Arrow />
+                Send us one job <Arrow />
               </CtaLink>
               <CtaLink href="#numbers" variant="secondary">
                 See your numbers
@@ -109,7 +110,7 @@ export default async function ForAgenciesPage({ searchParams }: { searchParams: 
         </div>
       </section>
 
-      <TradeStrip title="Every trade a rental needs. One number for tenants." note="Independent trades, each licensed in South Australia for their work." />
+      <TradeStrip title="Every trade a rental needs. One number for tenants." note="Independent trades, licensed in South Australia where the work needs it." />
 
       {/* THE COST OF THE CURRENT WAY */}
       <section aria-labelledby="cost-h" className={ground.paper}>
@@ -240,16 +241,16 @@ export default async function ForAgenciesPage({ searchParams }: { searchParams: 
             </SectionHead>
             <div className="mt-8">
               <CtaLink href="#enquiry" variant="light">
-                Book a 15-minute call <Arrow />
+                Send us one job <Arrow />
               </CtaLink>
             </div>
           </div>
           <ol className="m-0 list-none p-0 lg:col-span-5 lg:col-start-8">
             {[
-              ['Week 1', 'Briks added as a supplier, tenant list sent, approval limit agreed.'],
-              ['Week 1', 'Your property manager sends tenants the email we wrote.'],
-              ['Every Friday', 'A report of every job, with photos.'],
-              ['End of month 1', 'We go through the numbers together. You decide what happens next.'],
+              ['First', 'You send us the job and tell us your approval limit.'],
+              ['Then', 'We ring the tenant, book the trade and keep you posted.'],
+              ['Friday', 'The job is on your report, with photos.'],
+              ['If it worked', 'Send the next one, or give all your tenants the Briks number. We write the email.'],
             ].map(([d, t], n) => (
               <li key={n} className="grid grid-cols-[8.5rem_minmax(0,1fr)] gap-4 border-t border-[#3a3733] py-4 last:border-b">
                 <span className="font-heading text-[14px] font-semibold text-[#b89868]">{d}</span>
@@ -260,6 +261,8 @@ export default async function ForAgenciesPage({ searchParams }: { searchParams: 
         </div>
       </section>
 
+      <Reviews id="reviews-h" ids={['khushi-google']} title="From an agency that already does this." className={ground.warm} />
+
       {/* PROOF THEY CAN CHECK */}
       <section aria-labelledby="check-h" className={ground.paper}>
         <div className={`${cls.wrap} ${cls.section} grid gap-10 lg:grid-cols-12`}>
@@ -269,7 +272,7 @@ export default async function ForAgenciesPage({ searchParams }: { searchParams: 
           <div className="lg:col-span-6 lg:col-start-7">
             <FactList
               items={[
-                { k: 'The trades', v: 'Every trade we send holds a current South Australian licence for their work. Ask us for any trade’s licence number and check it on the Consumer and Business Services public register.' },
+                { k: 'The trades', v: 'Plumbing, gas, electrical and air-con work goes to trades licensed for it. Ask for the licence number of the trade on your job and check it on the Consumer and Business Services public register.' },
                 { k: 'The report', v: 'Ask for a sample Friday report on the call. It is what you would receive every week.' },
                 { k: 'Tenant details', v: 'Used only to arrange repairs and never shared beyond the trade doing the job.' },
                 { k: 'Insurance', v: 'Briks holds public liability insurance. Ask for the certificate of currency and we will email it the same day.' },
@@ -280,11 +283,23 @@ export default async function ForAgenciesPage({ searchParams }: { searchParams: 
         </div>
       </section>
 
+      {/* OBJECTIONS */}
+      <section aria-labelledby="doubts-h" className={ground.warm}>
+        <div className={`${cls.wrap} ${cls.section} grid gap-10 lg:grid-cols-12`}>
+          <div className="lg:col-span-4">
+            <SectionHead id="doubts-h" eyebrow="Fair doubts" title="What usually holds an agency back." />
+          </div>
+          <div className="lg:col-span-7 lg:col-start-6">
+            <FactList items={OBJECTIONS.map((o) => ({ k: o.q, v: o.a }))} />
+          </div>
+        </div>
+      </section>
+
       {/* FAQ */}
       <section aria-labelledby="faq-h" className={ground.soft}>
         <div className={`${cls.wrap} ${cls.section} grid gap-10 lg:grid-cols-12`}>
           <div className="lg:col-span-4">
-            <SectionHead id="faq-h" eyebrow="Questions principals ask" title="Before you book a call." />
+            <SectionHead id="faq-h" eyebrow="Questions principals ask" title="Before you send a job." />
           </div>
           <div className="lg:col-span-7 lg:col-start-6">
             <Faq items={AGENCY_FAQS} />
@@ -296,12 +311,21 @@ export default async function ForAgenciesPage({ searchParams }: { searchParams: 
       <section id="enquiry" aria-labelledby="enq-h" className={`scroll-mt-24 ${ground.paper}`}>
         <div className={`${cls.wrap} ${cls.section} grid gap-12 lg:grid-cols-12`}>
           <div className="lg:col-span-5">
-            <SectionHead id="enq-h" eyebrow="Book a call" title="15 minutes about your doors and your approval limits.">
-              <p>Tell us a little about your agency. We reply by phone or email.</p>
+            <SectionHead id="enq-h" eyebrow="Send us one job" title="Which job has been stuck the longest?">
+              <p>Tell us about that one. Nothing gets booked until we&rsquo;ve spoken to you.</p>
             </SectionHead>
+            <div className="mt-8">
+            <FactList
+              items={[
+                { k: 'First', v: 'We call or email you about the job, and agree your approval limit.' },
+                { k: 'Then', v: 'You give us the tenant\u2019s details and we ring them to arrange access.' },
+                { k: 'After that', v: 'We book the trade, keep you posted and send you the photos when it\u2019s done.' },
+              ]}
+            />
+            </div>
             {phone ? (
               <p className="mt-6 text-[15px] text-[#3a3735]">
-                Or call <a href={phoneHref} className={cls.textLink}>{phone}</a>.
+                Rather talk first? Call <a href={phoneHref} className={cls.textLink}>{phone}</a>, 7 days, 8am to 6pm.
               </p>
             ) : null}
             <Photo src="/stock/how-it-works.jpg" alt="A hallway in a period home with timber floors" className="mt-8 hidden lg:block" ratio="aspect-[4/3]" />
@@ -309,16 +333,16 @@ export default async function ForAgenciesPage({ searchParams }: { searchParams: 
           <div className="lg:col-span-7">
             <LeadForm
               source="agencies"
-              submitLabel="Request a call"
-              defaults={{ company: agency, doors: doors ? String(doors) : '', suburb: office }}
+              submitLabel="Send us this job"
+              defaults={{ company: agency, doors: doors ? String(doors) : '' }}
               fields={[
                 { name: 'name', label: 'Your name', autoComplete: 'name', required: true, half: true },
                 { name: 'company', label: 'Agency', autoComplete: 'organization', required: true, half: true },
                 { name: 'email', label: 'Email', type: 'email', autoComplete: 'email', required: true, half: true },
                 { name: 'phone', label: 'Mobile', type: 'tel', autoComplete: 'tel', required: true, half: true },
-                { name: 'suburb', label: 'Office suburb', required: true, half: true },
+                { name: 'suburb', label: 'Suburb of the job', required: true, half: true },
                 { name: 'doors', label: 'Properties managed', half: true },
-                { name: 'issue', label: 'What should we know?', type: 'textarea', required: true, hint: 'For example: how many property managers, and how you handle repairs now.' },
+                { name: 'issue', label: 'What needs fixing?', type: 'textarea', required: true, hint: 'For example: kitchen tap still dripping, two tradies haven\u2019t turned up. Leave out the tenant\u2019s name and number for now.' },
               ]}
             />
           </div>

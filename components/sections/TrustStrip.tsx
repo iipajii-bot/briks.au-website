@@ -18,8 +18,8 @@ export default function TrustStrip() {
   }> = [
     {
       Icon: Wrench,
-      label: 'Licensed trades',
-      sub: 'Each licensed in SA for their work',
+      label: 'Independent trades',
+      sub: 'Licensed in SA where the work needs it',
     },
     {
       Icon: ShieldCheck,

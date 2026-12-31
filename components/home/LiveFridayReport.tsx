@@ -1,11 +1,12 @@
 'use client'
 
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { useEffect, useState } from 'react'
+import { AnimatePresence, motion, useInView } from 'framer-motion'
+import { useCalmMotion } from '@/components/motion/useCalmMotion'
+import { useEffect, useRef, useState } from 'react'
 
 /**
- * The homepage hero's example Friday report, alive: rows drop in, a booked job
- * flips to Done, the counters move, and new requests ping in at the top.
+ * The homepage's example Friday report. Once it scrolls into view a booked job flips to
+ * Done, the counter moves, and a few new requests come in at the top. It runs once, then rests.
  * Clearly labelled "Example". Suburbs only, no addresses, names or prices.
  * Reduced motion: the finished state, no animation.
  */
@@ -34,29 +35,29 @@ const TONE: Record<Tone, string> = {
 const ease = [0.16, 1, 0.3, 1] as const
 
 export default function LiveFridayReport() {
-  const reduced = useReducedMotion()
+  const reduced = useCalmMotion()
+  const ref = useRef<HTMLElement>(null)
+  const seen = useInView(ref, { once: true, amount: 0.4 })
   const [flipped, setFlipped] = useState(false)
   const [ping, setPing] = useState(-1)
 
   useEffect(() => {
-    if (reduced) return
-    const flip = setTimeout(() => setFlipped(true), 3200)
-    let n = 0
-    const first = setTimeout(() => setPing(0), 5200)
-    const loop = setInterval(() => { n += 1; setPing(n % INCOMING.length) }, 6500)
-    return () => { clearTimeout(flip); clearTimeout(first); clearInterval(loop) }
-  }, [reduced])
+    if (reduced || !seen) return
+    const timers = [setTimeout(() => setFlipped(true), 1400), ...INCOMING.map((_, i) => setTimeout(() => setPing(i), 2800 + i * 2600))]
+    return () => timers.forEach(clearTimeout)
+  }, [reduced, seen])
 
   const rows = ROWS.map((r) => (r.tone === 'booked' && (flipped || reduced) ? { ...r, tone: 'done' as Tone, when: 'Fri' } : r))
   const done = rows.filter((r) => r.tone === 'done').length
 
   return (
     <figure
+      ref={ref}
       aria-label="Example of the weekly Friday report an agency receives"
       className="relative m-0 w-full rounded-lg border border-[#c0bcb4] bg-white shadow-[0_24px_60px_-36px_rgba(26,26,26,0.45)]"
     >
       {/* Incoming request toast */}
-      <div className="pointer-events-none absolute -top-5 left-4 right-4 z-10 flex justify-end sm:left-auto sm:right-5">
+      <div className="pointer-events-none absolute -top-11 left-4 right-4 z-10 flex justify-end sm:left-auto sm:right-0">
         <AnimatePresence mode="wait">
           {ping >= 0 && (
             <motion.div
@@ -68,7 +69,6 @@ export default function LiveFridayReport() {
               className="font-heading flex items-center gap-2 rounded-md bg-[#1a1a1a] px-3 py-2 text-[12.5px] text-[#fafaf7] shadow-[0_14px_30px_-14px_rgba(26,26,26,0.6)]"
             >
               <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#b89868] opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-[#b89868]" />
               </span>
               New request · {INCOMING[ping].job} · {INCOMING[ping].suburb}
@@ -109,18 +109,16 @@ export default function LiveFridayReport() {
         ))}
       </dl>
       <ul className="m-0 list-none divide-y divide-[#e2ddd3] p-0">
-        {rows.map((r, i) => (
+        {rows.map((r) => (
           <motion.li
             key={r.job}
-            initial={reduced ? false : { opacity: 0, x: -12 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, ease, delay: reduced ? 0 : 0.5 + i * 0.18 }}
+            initial={false}
             className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-0.5 px-5 py-3 sm:px-6"
           >
-            <span className="min-w-0 truncate text-[14px] font-medium text-[#1a1a1a]">{r.job}</span>
+            <span className="min-w-0 truncate text-[15px] font-medium text-[#1a1a1a]">{r.job}</span>
             <span className="relative row-span-2 self-center">
               {r.tone === 'you' && !reduced && (
-                <span aria-hidden className="absolute -inset-1 animate-pulse rounded-sm ring-2 ring-[#b89868]/60" />
+                <span aria-hidden className="absolute -inset-1 rounded-sm ring-2 ring-[#b89868]/60" />
               )}
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span
@@ -129,19 +127,19 @@ export default function LiveFridayReport() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.85 }}
                   transition={{ duration: 0.35, ease }}
-                  className={`font-heading relative inline-block rounded-sm px-2 py-1 text-[11px] font-semibold ${TONE[r.tone]}`}
+                  className={`font-heading relative inline-block rounded-sm px-2 py-1 text-[13px] font-semibold ${TONE[r.tone]}`}
                 >
                   {LABEL[r.tone]}
                 </motion.span>
               </AnimatePresence>
             </span>
-            <span className="min-w-0 truncate text-[12.5px] text-[#5a5650]">
+            <span className="min-w-0 text-[14px] text-[#5a5650]">
               {r.suburb} · {r.trade} · {r.when}
             </span>
           </motion.li>
         ))}
       </ul>
-      <figcaption className="border-t border-[#e2ddd3] bg-[#fafaf7] px-5 py-3 text-[12.5px] leading-relaxed text-[#5a5650] sm:px-6">
+      <figcaption className="border-t border-[#e2ddd3] bg-[#fafaf7] px-5 py-3 text-[14px] leading-relaxed text-[#5a5650] sm:px-6">
         Every finished job comes with before and after photos and an invoice for the work, through your agency.
       </figcaption>
     </figure>

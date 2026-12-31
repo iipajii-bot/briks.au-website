@@ -129,7 +129,7 @@ export default async function SuburbPage(props: { params: Params }) {
           </ul>
           <div className="mt-12 border-t border-[#e2ddd3] pt-6">
             <p className="text-[14px] text-[#5a5650]">
-              Every trade Briks books in {s.name}, each an independent trade licensed in South Australia:
+              Every trade Briks books in {s.name}, by independent trades licensed in South Australia where the work needs it:
             </p>
             <ul className="mt-3 flex flex-wrap gap-2">
               {TRADES.map((t) => (

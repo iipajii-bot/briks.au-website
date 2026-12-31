@@ -3,6 +3,7 @@ import ChampionKit from '@/components/site/ChampionKit'
 import JobTimeline from '@/components/home/JobTimeline'
 import QuickFixes from '@/components/site/QuickFixes'
 import { Photo } from '@/components/site/TradeStrip'
+import Reviews from '@/components/site/Reviews'
 import LeadForm from '@/components/site/LeadForm'
 import { cleanInt, cleanText, type SearchParams } from '@/components/site/personal'
 import { Arrow, CtaLink, DashList, Faq, FactList, JsonLd, SectionHead, cls, faqJsonLd, ground } from '@/components/site/ui'
@@ -32,7 +33,7 @@ const WEEK = [
 
 const AFTER = [
   { title: 'Tenants ring Briks', body: 'One number for every repair. We work out how urgent it is and book the access.' },
-  { title: 'We book the licensed trade', body: 'We book independent trades, each licensed for their work. You get the date, not the calls.' },
+  { title: 'We book the licensed trade', body: 'We book an independent trade, licensed where the work needs it. You get the date, not the calls.' },
   { title: 'Over your limit, you decide', body: 'Jobs under your approval limit go ahead. Anything over it is quoted to you first.' },
   { title: 'Friday, one report', body: 'Every job that week, with before and after photos and one invoice each.' },
 ] as const
@@ -80,13 +81,19 @@ export default async function ForPropertyManagersPage({ searchParams }: { search
               You get one report on Friday and approve anything over your limit.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <CtaLink href="#numbers">
-                Work out your hours <Arrow />
+              <CtaLink href="#enquiry">
+                Send us one job <Arrow />
               </CtaLink>
-              <CtaLink href="#questions" variant="secondary">
-                What your principal will ask
+              <CtaLink href="#numbers" variant="secondary">
+                Work out your hours
               </CtaLink>
             </div>
+            <p className="mt-5 text-[15px] text-[#3a3735]">
+              Need to run it past someone first?{' '}
+              <a href="#questions" className={cls.textLink}>
+                What your principal will ask
+              </a>
+            </p>
           </div>
           <div className="home-enter home-enter--late min-w-0 lg:col-span-4 lg:col-start-9">
             <Photo src="/stock/contact.jpg" alt="A hand holding a phone against a sandstone wall" ratio="aspect-[16/10]" className="mb-6" sizes="(min-width: 1024px) 380px, 100vw" />
@@ -120,6 +127,8 @@ export default async function ForPropertyManagersPage({ searchParams }: { search
           </div>
         </div>
       </section>
+
+      <Reviews id="reviews-h" ids={['khushi-google']} title="From a property management team that already does this." className={ground.soft} />
 
       {/* FREE HELP FIRST */}
       <section aria-labelledby="fix-h" className={ground.warm}>
@@ -182,8 +191,8 @@ export default async function ForPropertyManagersPage({ searchParams }: { search
       <section id="enquiry" aria-labelledby="enq-h" className={`scroll-mt-24 ${ground.paper}`}>
         <div className={`${cls.wrap} ${cls.section} grid gap-12 md:grid-cols-12`}>
           <div className="md:col-span-5">
-            <SectionHead id="enq-h" eyebrow="Questions" title="Ask before you take it to your principal.">
-              <p>We reply by phone or email. Nothing is sent to your agency unless you ask us to.</p>
+            <SectionHead id="enq-h" eyebrow="Send us one job" title="Which job has been stuck the longest?">
+              <p>Send us that one, or just ask a question. We reply by phone or email. Nothing is sent to your principal unless you ask us to.</p>
             </SectionHead>
             <div className="mt-8">
               <Faq
@@ -197,16 +206,16 @@ export default async function ForPropertyManagersPage({ searchParams }: { search
           <div className="md:col-span-7">
             <LeadForm
               source="property-managers"
-              submitLabel="Send my question"
+              submitLabel="Send it"
               defaults={{ name, company: agency, doors: doors ? String(doors) : '' }}
               fields={[
                 { name: 'name', label: 'Your name', autoComplete: 'name', required: true, half: true },
                 { name: 'company', label: 'Agency', autoComplete: 'organization', required: true, half: true },
                 { name: 'email', label: 'Email', type: 'email', autoComplete: 'email', required: true, half: true },
                 { name: 'phone', label: 'Mobile', type: 'tel', autoComplete: 'tel', required: true, half: true },
-                { name: 'suburb', label: 'Office suburb', required: true, half: true },
+                { name: 'suburb', label: 'Suburb of the job or office', required: true, half: true },
                 { name: 'doors', label: 'Doors you manage', half: true },
-                { name: 'issue', label: 'Your question', type: 'textarea', required: true },
+                { name: 'issue', label: 'The job, or your question', type: 'textarea', required: true, hint: 'For a job, tell us what is broken and what has been tried. Leave out the tenant\u2019s name and number for now.' },
               ]}
             />
           </div>

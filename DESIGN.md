@@ -46,3 +46,9 @@ numbers, active states) at ≤10% of the surface. Action orange only for a prima
 - Option selector: large tappable panels with price range and status chip.
 - Data tables: generous rows, right-aligned tabular figures, total row with a strong top rule.
 - Focus ring: 2 px brass, 2 px offset.
+
+## Finishing check
+Before showing any design work, run the list in `~/.claude/skills/_briks/design-finish.md`:
+real photos first, one memorable detail, no layout twice in a row, one button shape, matching edges,
+nothing covering words, screenshots at 1440/1024/390, then fix the 5 weakest things.
+Homepage photos in `/public/jobs` are real; `/public/stock` is not our work and is never shown as proof.

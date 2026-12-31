@@ -1,6 +1,7 @@
 'use client'
 
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion } from 'framer-motion'
+import { useCalmMotion } from '@/components/motion/useCalmMotion'
 import { useMemo } from 'react'
 
 type Props = {
@@ -18,7 +19,7 @@ export default function SplitText({
   stagger = 0.04,
   as: Tag = 'span',
 }: Props) {
-  const reduced = useReducedMotion()
+  const reduced = useCalmMotion()
   const words = useMemo(() => text.split(' '), [text])
 
   if (reduced) {

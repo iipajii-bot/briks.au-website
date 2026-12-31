@@ -52,7 +52,7 @@ export default function ServicesPage() {
           <p className={cls.eyebrow}>Services · Adelaide</p>
           <h1 className={`${cls.h1} mt-5 max-w-[16ch]`}>Every trade a rental needs, through one number.</h1>
           <p className={`${cls.lead} mt-6 max-w-[60ch]`}>
-            Briks organises the work. Independent trades, each licensed in South Australia for their own work, do it. You get a
+            Briks organises the work. Independent trades, licensed in South Australia where the work needs it, do it. You get a
             written quote or your approval limit first, then before and after photos and one invoice.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">

@@ -59,7 +59,7 @@ const FAQS = [
   { q: 'Can I bundle a list of small jobs into one visit?', a: 'Yes — and we recommend it. Send the full list, we scope in one on-site inspection, sequence the work in efficient order, and complete in a single visit. Callout cost spreads across the list instead of being charged repeatedly.' },
   { q: 'What is the minimum maintenance job size?', a: 'No minimum. A single sticking door is fine. We bundle smaller tasks into a single coordinator visit so the trip cost is shared across the list.' },
   { q: 'Are maintenance invoices tax-deductible for rental properties?', a: 'Yes for landlords + property investors. Briks invoices issue with full ABN + GST + line-item detail suitable for direct deduction under ATO rental property expense rules. Capital improvements (extensions, kitchen rebuild) we line-item separately so your accountant can split.' },
-  { q: 'Do you maintain heritage Adelaide homes?', a: 'Yes. Heritage maintenance is one of the categories Briks organises: bluestone repointing, render repair, fascia and soffit timber replacement, original-profile skirting and architrave matching, sash-window restoration. The work is done by independent trades licensed in South Australia for their own work.' },
+  { q: 'Do you maintain heritage Adelaide homes?', a: 'Yes. Heritage maintenance is one of the categories Briks organises: bluestone repointing, render repair, fascia and soffit timber replacement, original-profile skirting and architrave matching, sash-window restoration. The work is done by independent trades licensed in South Australia where the work needs it.' },
 ]
 
 const faqSchema = {
@@ -100,7 +100,7 @@ export default function MaintenancePage() {
               <h2 className="text-[#1a1a1a] text-3xl md:text-4xl lg:text-5xl tracking-[-0.02em] leading-[1.05] mb-6" style={{ fontFamily: 'var(--font-bricolage)', fontWeight: 600 }}>Maintenance vs repair vs renovation.</h2>
               <div className="space-y-5 text-[#3a3735] text-base md:text-[17px] leading-relaxed">
                 <p>Adelaide property maintenance covers two distinct workflows. Preventative maintenance is the scheduled work that stops things failing — annual gutter clean, six-monthly RCD test, annual AC service, biennial hot water flush. Reactive maintenance is the unscheduled fix when something has broken — burst pipe, blown circuit, cracked tile, ceiling stain after rain. Both fall under the maintenance umbrella; renovation is the bigger structural or aesthetic change that goes beyond maintenance.</p>
-                <p>Briks coordinates both: planned maintenance scheduled ahead, or repairs when something stops working. Work is done by independent trades licensed in South Australia for their own work. Briks gives one invoice for each finished job.</p>
+                <p>Briks coordinates both: planned maintenance scheduled ahead, or repairs when something stops working. Work is done by independent trades licensed in South Australia where the work needs it. Briks gives one invoice for each finished job.</p>
               </div>
             </div>
             <div className="lg:col-span-5">

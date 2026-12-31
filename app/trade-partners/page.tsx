@@ -42,19 +42,19 @@ const RECRUITING_TRADES = [
 ]
 
 const VETTING = [
-  { title: 'Licence and insurance details', body: 'Trades are licensed in South Australia for their own work.' },
+  { title: 'Licence and insurance details', body: 'Trades are licensed in South Australia where the work needs it.' },
   { title: 'Two-job paid trial', body: 'New tradies run two paid jobs at our risk. We attend at least one of them on-site. We watch the work, the comms, the cleanup.' },
   { title: 'Customer feedback loop', body: 'Customer feedback is welcome.' },
   { title: 'No workmanship warranty from Briks', body: 'Briks does not provide a workmanship guarantee. Manufacturer warranties on products are the manufacturer’s, not Briks’.' },
 ]
 
 const FAQS = [
-  { q: 'What trades are you recruiting?', a: 'Plumbing, electrical, carpentry, painting, tiling, roofing, gutters, gas, HVAC, and handyman. Trades are licensed in South Australia for their own work.' },
+  { q: 'What trades are you recruiting?', a: 'Plumbing, electrical, carpentry, painting, tiling, roofing, gutters, gas, HVAC, and handyman. Trades are licensed in South Australia where the work needs it.' },
   { q: 'What are the payment terms?', a: 'Weekly direct debit at agreed rates. Briks invoices the customer on completion of each job; you are paid the following Friday regardless of when the customer pays us. We carry the receivables risk.' },
   { q: 'Do I bring my own insurance?', a: 'Insurance is the independent trade’s responsibility.' },
-  { q: 'Are jobs guaranteed?', a: 'No. Briks does not guarantee volume. Briks organises repairs, maintenance and renovation work, and the work is done by independent trades licensed in South Australia for their own work.' },
-  { q: 'Can I work part-time?', a: 'Yes. The work is done by independent trades licensed in South Australia for their own work. Tell us your availability when you send your details.' },
-  { q: 'What is the application process?', a: 'Send your details via the form below or WhatsApp. Include your trade and availability. The work is done by independent trades licensed in South Australia for their own work.' },
+  { q: 'Are jobs guaranteed?', a: 'No. Briks does not guarantee volume. Briks organises repairs, maintenance and renovation work, and the work is done by independent trades licensed in South Australia where the work needs it.' },
+  { q: 'Can I work part-time?', a: 'Yes. The work is done by independent trades licensed in South Australia where the work needs it. Tell us your availability when you send your details.' },
+  { q: 'What is the application process?', a: 'Send your details via the form below or WhatsApp. Include your trade and availability. The work is done by independent trades licensed in South Australia where the work needs it.' },
   { q: 'How does Briks pricing flow work?', a: 'You set your own price on each quote and submit it through the Briks coordinator. Briks presents one quote to the customer, and you are paid the amount you quoted.' },
   { q: 'Do I deal with customers directly?', a: 'During jobs, yes — at the property only. Pre-job comms (booking, access, briefing) and post-job comms (sign-off, follow-up, invoice questions) are handled by the Briks coordinator. You focus on the work.' },
 ]
@@ -70,7 +70,7 @@ export default function TradePartners() {
       <PageHero
         eyebrow="Trade partners"
         title={<>Adelaide tradies{' '}<span className="text-[#8a6e3f]">Join Briks as an independent trade.</span></>}
-        subtitle={<>Briks organises repairs, maintenance and renovation work. The work is done by independent trades licensed in South Australia for their own work. There is one invoice from Briks for each finished job. Apply below if you are licensed in South Australia for your trade.</>}
+        subtitle={<>Briks organises repairs, maintenance and renovation work. The work is done by independent trades licensed in South Australia where the work needs it. There is one invoice from Briks for each finished job. Apply below if you are licensed in South Australia for your trade.</>}
       />
 
       <section className="relative py-16 md:py-24 bg-[#ffffff]">
@@ -80,8 +80,8 @@ export default function TradePartners() {
               <p className="eyebrow mb-4">Why this exists</p>
               <h2 className="text-[#1a1a1a] text-3xl md:text-4xl lg:text-5xl tracking-[-0.02em] leading-[1.05] mb-6" style={{ fontFamily: 'var(--font-bricolage)', fontWeight: 600 }}>Less admin. More tools.</h2>
               <div className="space-y-5 text-[#3a3735] text-base md:text-[17px] leading-relaxed">
-                <p>Briks organises repairs, maintenance and renovation work. The work is done by independent trades licensed in South Australia for their own work. Briks coordinates the job, and there is one invoice from Briks for each finished job. You do the trade work.</p>
-                <p>Briks coordinates the job, and there is one invoice from Briks for each finished job. The work is done by independent trades licensed in South Australia for their own work. You do the trade work.</p>
+                <p>Briks organises repairs, maintenance and renovation work. The work is done by independent trades licensed in South Australia where the work needs it. Briks coordinates the job, and there is one invoice from Briks for each finished job. You do the trade work.</p>
+                <p>Briks coordinates the job, and there is one invoice from Briks for each finished job. The work is done by independent trades licensed in South Australia where the work needs it. You do the trade work.</p>
               </div>
             </div>
             <div className="lg:col-span-5">
@@ -138,7 +138,7 @@ export default function TradePartners() {
           <div className="max-w-2xl mb-12">
             <p className="eyebrow mb-4">How we vet</p>
             <h2 className="text-[#1a1a1a] text-3xl md:text-4xl lg:text-5xl tracking-[-0.02em] leading-[1.05]" style={{ fontFamily: 'var(--font-bricolage)', fontWeight: 600 }}>The vetting process.</h2>
-            <p className="mt-5 text-[#3a3735] text-base md:text-[17px] leading-relaxed">Trades work independently and are licensed in South Australia for their own work. We are clear about that because we expect the same level of professionalism back.</p>
+            <p className="mt-5 text-[#3a3735] text-base md:text-[17px] leading-relaxed">Trades work independently and are licensed in South Australia where the work needs it. We are clear about that because we expect the same level of professionalism back.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {VETTING.map((v) => (

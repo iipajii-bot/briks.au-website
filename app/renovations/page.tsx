@@ -29,8 +29,8 @@ const breadcrumb = {
 }
 
 const SCOPE = [
-  { title: 'Kitchen', body: 'Strip-out and rebuild. Cabinetry, benchtop, plumbing rough-in and fit-off, electrical, splashback, paint. The work is done by independent trades licensed in South Australia for their own work.' },
-  { title: 'Bathroom', body: 'Strip-out, waterproofing to AS 3740, tile, plumbing, fit-off. The work is done by independent trades licensed in South Australia for their own work.' },
+  { title: 'Kitchen', body: 'Strip-out and rebuild. Cabinetry, benchtop, plumbing rough-in and fit-off, electrical, splashback, paint. The work is done by independent trades licensed in South Australia where the work needs it.' },
+  { title: 'Bathroom', body: 'Strip-out, waterproofing to AS 3740, tile, plumbing, fit-off. The work is done by independent trades licensed in South Australia where the work needs it.' },
   { title: 'Extensions', body: 'Single-room and multi-room additions. Council consent + building consent coordinated. Engineer involvement managed.' },
   { title: 'Decks + outdoor', body: 'Decks, pergolas, paving, outdoor kitchens. Footings + drainage + council setback handled.' },
   { title: 'Commercial fit-out', body: 'Retail, cafe, office. Briks coordinates work once it is safe. Licensed trades handle AS 1851 sprinkler and fire system work.' },

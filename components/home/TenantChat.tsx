@@ -1,6 +1,7 @@
 'use client'
 
-import { motion, useInView, useReducedMotion } from 'framer-motion'
+import { motion, useInView } from 'framer-motion'
+import { useCalmMotion } from '@/components/motion/useCalmMotion'
 import { useRef } from 'react'
 
 /**
@@ -19,7 +20,7 @@ const ease = [0.16, 1, 0.3, 1] as const
 export default function TenantChat() {
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { once: true, margin: '-120px' })
-  const reduced = useReducedMotion()
+  const reduced = useCalmMotion()
   const show = inView || reduced
 
   return (
@@ -39,9 +40,9 @@ export default function TenantChat() {
             {MSGS.map((m, i) => (
               <motion.li
                 key={i}
-                initial={reduced ? false : { opacity: 0, y: 14, scale: 0.97 }}
+                initial={{ opacity: 0, y: 14, scale: 0.97 }}
                 animate={show ? { opacity: 1, y: 0, scale: 1 } : undefined}
-                transition={{ duration: 0.5, ease, delay: reduced ? 0 : 0.3 + i * 0.75 }}
+                transition={{ duration: reduced ? 0 : 0.5, ease, delay: reduced ? 0 : 0.3 + i * 0.75 }}
                 className={m.from === 'tenant' ? 'self-start' : 'self-end'}
               >
                 <p
@@ -62,9 +63,9 @@ export default function TenantChat() {
         </div>
       </div>
       <motion.div
-        initial={reduced ? false : { opacity: 0, x: 20 }}
+        initial={{ opacity: 0, x: 20 }}
         animate={show ? { opacity: 1, x: 0 } : undefined}
-        transition={{ duration: 0.6, ease, delay: reduced ? 0 : 0.3 + MSGS.length * 0.75 }}
+        transition={{ duration: reduced ? 0 : 0.6, ease, delay: reduced ? 0 : 0.3 + MSGS.length * 0.75 }}
         className="font-heading absolute right-2 bottom-10 flex items-center gap-2 rounded-md bg-[#8a6e3f] px-3 py-2 text-[12.5px] font-semibold text-white shadow-[0_14px_30px_-14px_rgba(26,26,26,0.6)] sm:-right-10"
       >
         <span aria-hidden className="h-2 w-2 rounded-full bg-white" /> Booked · Plumber · Thu 10 to 12

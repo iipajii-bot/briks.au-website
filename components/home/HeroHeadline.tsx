@@ -3,7 +3,7 @@
 import SplitText from '@/components/motion/SplitText'
 import WordRotator from '@/components/motion/WordRotator'
 
-const ROTATING = ['headache.', 'chasing.', 'phone tag.', '9pm calls.', 'paperwork.']
+const ROTATING = ['headache.', 'chasing.', 'phone tag.', 'follow-ups.', 'paperwork.']
 
 /**
  * Homepage H1: "Tenants call us. We save you the [headache. / chasing. / …]"

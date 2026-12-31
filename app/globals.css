@@ -189,6 +189,16 @@
 }
 .home-enter { animation: home-enter 700ms var(--ease-luxe, cubic-bezier(0.16, 1, 0.3, 1)) both; }
 .home-enter--late { animation-delay: 140ms; }
+.home-enter--slow { animation-delay: 320ms; }
+/* Homepage H1: each line climbs out of its own mask, once. The words are plain text at rest. */
+@keyframes home-rise { from { transform: translateY(105%); } to { transform: none; } }
+.home-rise { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.home-rise > span { display: block; animation: home-rise 800ms var(--ease-luxe, cubic-bezier(0.16, 1, 0.3, 1)) both; }
+.home-rise--2 > span { animation-delay: 80ms; }
+.home-rise--3 > span { animation-delay: 160ms; }
+/* Hero photo settles into its frame, once */
+@keyframes home-settle { from { transform: scale(1.06); } to { transform: none; } }
+.home-settle { animation: home-settle 1200ms var(--ease-luxe, cubic-bezier(0.16, 1, 0.3, 1)) both; }
 
 /* Section eyebrow: one style site-wide (26 Nov 2026).
    Sized to sit with 30–72px section headings: 13px on phones, 15px from md,

@@ -95,7 +95,7 @@ export const TRADES: Trade[] = [
       },
       {
         label: 'Ask about public liability insurance',
-        body: 'Ask each trade about public liability insurance. Briks organises the work; the trade is licensed in South Australia for their own work.',
+        body: 'Ask each trade about public liability insurance. Briks organises the work; the trade is licensed in South Australia where the work needs it.',
       },
     ],
     whenToCall: {
@@ -126,7 +126,7 @@ export const TRADES: Trade[] = [
       },
       {
         q: 'What does a South Australian trade licence mean?',
-        a: 'Trades are licensed in South Australia for their own work. Briks coordinates the work and is not a licensed builder, plumber, electrician or gas fitter.',
+        a: 'Trades are licensed in South Australia where the work needs it. Briks coordinates the work and is not a licensed builder, plumber, electrician or gas fitter.',
       },
       {
         q: 'Who do I call for a burst pipe in Adelaide?',
@@ -307,7 +307,7 @@ export const TRADES: Trade[] = [
     standards: [
       {
         label: 'Independent trades',
-        body: 'For structural work and decks, Briks organises independent trades, each licensed in South Australia for their own work.',
+        body: 'For structural work and decks, Briks organises independent trades, licensed in South Australia where the work needs it.',
       },
       {
         label: 'AS 1684 timber framing',
@@ -338,7 +338,7 @@ export const TRADES: Trade[] = [
     faqs: [
       {
         q: 'Do carpenters need a license in SA?',
-        a: 'Briks coordinates independent carpenters who are licensed in South Australia for their own work. For structural work or decks, ask to see the licence for the job.',
+        a: 'Briks coordinates independent carpenters who are licensed in South Australia where the work needs it. For structural work or decks, ask to see the licence for the job.',
       },
       {
         q: 'What is the difference between a carpenter and a joiner?',
@@ -417,7 +417,7 @@ export const TRADES: Trade[] = [
     standards: [
       {
         label: 'Painter licence',
-        body: 'The painters Briks coordinates are independent trades licensed in South Australia for their own work. Homeowners and businesses get a written quote before work starts.',
+        body: 'The painters Briks coordinates are independent trades licensed in South Australia where the work needs it. Homeowners and businesses get a written quote before work starts.',
       },
       {
         label: 'AS/NZS 2311 painting standard',
@@ -496,7 +496,7 @@ export const TRADES: Trade[] = [
       headline: 'Waterproofing first.',
       headlineAccent: 'Tiles second.',
       subhead:
-        'Bathrooms, kitchens, splashbacks, regrouts, full wet-area rebuilds. Briks coordinates independent trades who are licensed in South Australia for their own work. AS 3740 is the standard for wet-area waterproofing.',
+        'Bathrooms, kitchens, splashbacks, regrouts, full wet-area rebuilds. Briks coordinates independent trades who are licensed in South Australia where the work needs it. AS 3740 is the standard for wet-area waterproofing.',
     },
     longTail: [
       'bathroom tiler Adelaide',
@@ -531,7 +531,7 @@ export const TRADES: Trade[] = [
       },
       {
         label: 'Cert III + waterproofing ticket',
-        body: 'Lead tilers hold Certificate III in Wall and Floor Tiling plus a current waterproofing certificate. Waterproofing on its own is licensed work in SA.',
+        body: 'Ask to see the tiler\u2019s waterproofing certificate before a wet area starts. Waterproofing on its own is licensed work in SA.',
       },
       {
         label: 'AS 3958 tiling standard',
@@ -562,7 +562,7 @@ export const TRADES: Trade[] = [
       },
       {
         q: 'Do tilers need waterproofing certification in SA?',
-        a: 'Tiling itself is not licensed in SA, but waterproofing is. A waterproofer must hold a current waterproofing certificate from a Registered Training Organisation. Briks lead tilers hold both the tiling Cert III and the waterproofing ticket.',
+        a: 'Tiling itself is not licensed in SA, but waterproofing is. A waterproofer must hold a current waterproofing certificate from a Registered Training Organisation. Ask for a copy before the wet area starts.',
       },
       {
         q: 'How long does a bathroom retile take?',
@@ -600,13 +600,13 @@ export const TRADES: Trade[] = [
     primaryKeyword: 'Roofer Adelaide',
     metaTitle: 'Roof Repairs in Adelaide: Leaks, Tiles, Iron | Briks',
     metaDescription:
-      'Adelaide roof repair, restoration and storm damage repairs. Tile re-pointing, metal roofs and leak fixing. Trades are licensed in South Australia for their work, with one invoice from Briks.',
+      'Adelaide roof repair, restoration and storm damage repairs. Tile re-pointing, metal roofs and leak fixing. Trades are licensed in South Australia where the work needs it, with one invoice from Briks.',
     hero: {
       eyebrow: 'Roofing — Adelaide',
       headline: 'Roof leaks find you.',
       headlineAccent: 'We find the cause.',
       subhead:
-        'Active leaks, storm damage, ridge re-pointing, full restoration, metal roof replacement. Roof trades are independent and licensed in South Australia for their work. Briks provides before and after photos and one invoice for each finished job.',
+        'Active leaks, storm damage, ridge re-pointing, full restoration, metal roof replacement. Roof trades are independent and licensed in South Australia where the work needs it. Briks provides before and after photos and one invoice for each finished job.',
     },
     longTail: [
       'roof repair Adelaide',
@@ -641,11 +641,11 @@ export const TRADES: Trade[] = [
       },
       {
         label: 'Working-at-heights ticket',
-        body: 'Every Briks roofer holds a current Working-at-Heights ticket. Harness, anchor, and fall-arrest setup mandatory on every job above 2m — including small repairs.',
+        body: 'Roof work needs the right fall protection, small repairs included. The roofer on your job plans access and safety before going up.',
       },
       {
-        label: 'Trades are licensed in South Australia for their work',
-        body: 'Roof work above other people’s property needs care. Briks organises the repair with independent trades licensed in South Australia for their work.',
+        label: 'Trades are licensed in South Australia where the work needs it',
+        body: 'Roof work above other people’s property needs care. Briks organises the repair with independent trades licensed in South Australia where the work needs it.',
       },
     ],
     whenToCall: {
@@ -710,13 +710,13 @@ export const TRADES: Trade[] = [
     primaryKeyword: 'Gutter installation Adelaide',
     metaTitle: 'Gutter Repairs and Cleaning in Adelaide | Briks',
     metaDescription:
-      'Adelaide gutter cleaning, replacement, leaf guard, downpipes, fascia. Storm damage and insurance work. Independent trades licensed in South Australia for their own work. One invoice from Briks.',
+      'Adelaide gutter cleaning, replacement, leaf guard, downpipes, fascia. Storm damage and insurance work. Independent trades licensed in South Australia where the work needs it. One invoice from Briks.',
     hero: {
       eyebrow: 'Gutters — Adelaide',
       headline: 'Gutters are boring.',
       headlineAccent: 'Until the ceiling collapses.',
       subhead:
-        'Cleaning, replacement, leaf guard, sagging fixes, downpipe and fascia work. Briks organises independent trades, licensed in South Australia for their own work, to handle gutter work above your soffit so you do not have to.',
+        'Cleaning, replacement, leaf guard, sagging fixes, downpipe and fascia work. Briks organises independent trades, licensed in South Australia where the work needs it, to handle gutter work above your soffit so you do not have to.',
     },
     longTail: [
       'gutter cleaning Adelaide',
@@ -754,7 +754,7 @@ export const TRADES: Trade[] = [
       },
       {
         label: 'Ask about public liability insurance',
-        body: 'Work is done by independent trades, each licensed in South Australia for their own work. Briks does not provide its own insurance cover. Ask the trade about insurance before work starts.',
+        body: 'Work is done by independent trades, licensed in South Australia where the work needs it. Briks does not provide its own insurance cover. Ask the trade about insurance before work starts.',
       },
     ],
     whenToCall: {
@@ -928,13 +928,13 @@ export const TRADES: Trade[] = [
     primaryKeyword: 'Air conditioning Adelaide',
     metaTitle: 'Air-Con Repairs and Service in Adelaide | Briks',
     metaDescription:
-      'Adelaide air conditioning installation, repair and service. Split systems, ducted reverse cycle, evaporative. Work is done by independent trades licensed in South Australia for their own work. One invoice from Briks for each finished job.',
+      'Adelaide air conditioning installation, repair and service. Split systems, ducted reverse cycle, evaporative. Work is done by independent trades licensed in South Australia where the work needs it. One invoice from Briks for each finished job.',
     hero: {
       eyebrow: 'HVAC — Adelaide',
       headline: 'Adelaide summers don\'t negotiate.',
       headlineAccent: 'Your AC shouldn\'t either.',
       subhead:
-        'Split system installation, ducted reverse cycle, AC repair, evaporative service, multi-head systems. Briks HVAC techs are ARC-licensed for refrigerant handling and hold electrical certs for the install side — one tradie, no handball.',
+        'Split system installation, ducted reverse cycle, AC repair, evaporative service, multi-head systems. Refrigerant work is booked with a technician who holds an ARC licence for it.',
     },
     longTail: [
       'split system installation Adelaide',
@@ -959,16 +959,16 @@ export const TRADES: Trade[] = [
     whatsInvolved: [
       'Site visit before quote. Split-system sizing depends on room volume, insulation, window aspect, and ceiling height — not just floor area. We measure and recommend the right capacity.',
       'Install includes pipework, condensate drainage, electrical, and weatherproof penetration. We do not install indoor heads where the outdoor unit cannot be properly mounted — better to walk away than do it badly.',
-      'Refrigerant work is licensed under the Australian Refrigeration Council (ARC). Briks HVAC techs hold ARC tickets for handling R32 and R410A. Refrigerant logs kept on file.',
+      'Refrigerant work is licensed under the Australian Refrigeration Council (ARC). We book a technician with an ARC licence for any job that opens the refrigerant circuit.',
     ],
     standards: [
       {
         label: 'ARC refrigerant license',
-        body: 'Every Briks HVAC tech holds an Australian Refrigeration Council (ARC) license for handling refrigerant. Required by law for any work that touches the refrigerant circuit.',
+        body: 'A technician handling refrigerant must hold an Australian Refrigeration Council (ARC) licence. It is required by law for any work that touches the refrigerant circuit.',
       },
       {
         label: 'Restricted electrical license',
-        body: 'AC installers are licensed in South Australia for their own work. Where switchboard work is needed, a licensed electrician handles it. Briks coordinates the trades.',
+        body: 'AC installers are licensed in South Australia where the work needs it. Where switchboard work is needed, a licensed electrician handles it. Briks coordinates the trades.',
       },
       {
         label: 'AS/NZS 5149 refrigeration safety',
@@ -1074,7 +1074,7 @@ export const TRADES: Trade[] = [
     standards: [
       {
         label: 'Trade licensed in South Australia for this work',
-        body: 'The work is done by independent trades, each licensed in South Australia for their own work. Briks organises the job and is not a licensed builder, plumber, electrician or gas fitter.',
+        body: 'The work is done by independent trades, licensed in South Australia where the work needs it. Briks organises the job and is not a licensed builder, plumber, electrician or gas fitter.',
       },
       {
         label: 'WHS-compliant practices',
@@ -1105,7 +1105,7 @@ export const TRADES: Trade[] = [
     faqs: [
       {
         q: 'Do handymen need a license in SA?',
-        a: 'The work is done by independent trades, each licensed in South Australia for their own work. Briks itself is not a licensed builder, plumber, electrician or gas fitter.',
+        a: 'The work is done by independent trades, licensed in South Australia where the work needs it. Briks itself is not a licensed builder, plumber, electrician or gas fitter.',
       },
       {
         q: 'What is the minimum job size?',

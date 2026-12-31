@@ -39,7 +39,7 @@ const STEPS = [
 
 const FAQS = [
   { q: 'Do you give a written quote before any work?', a: 'Yes. Every job gets a written quote that names the work, the trade and the price. Nothing starts until you accept it.' },
-  { q: 'Who does the work?', a: 'Independent tradespeople licensed in South Australia for their trade. Briks organises the job, checks it and invoices once.' },
+  { q: 'Who does the work?', a: 'Independent tradespeople licensed in South Australia where the work needs it. Briks organises the job, checks it and invoices once.' },
   { q: 'Do you install floors?', a: 'Yes. Hybrid, laminate, vinyl and carpet, supplied and installed, including removal of the old floor if needed.' },
   { q: 'What does Briks not do?', a: 'Renovations, extensions, structural work and new builds are outside what we take on.' },
   { q: 'Which areas do you cover?', a: 'The Adelaide metropolitan area.' },
@@ -105,7 +105,7 @@ export default async function ForHomeownersPage({ searchParams }: { searchParams
         </div>
       </section>
 
-      <TradeStrip title="The trades your home needs, organised for you." note="Independent trades, each licensed in South Australia for their work." />
+      <TradeStrip title="The trades your home needs, organised for you." note="Independent trades, licensed in South Australia where the work needs it." />
 
       {/* JOB PICKER */}
       <section aria-labelledby="job-h" className={ground.paper}>
@@ -159,7 +159,7 @@ export default async function ForHomeownersPage({ searchParams }: { searchParams
                 { k: 'Photos', v: 'Before and after, sent with the finished job.' },
                 { k: 'The invoice', v: 'One invoice from Briks for the whole job.' },
                 { k: 'Paying', v: 'Jobs under $500 and make-safe visits: pay when the work is done. Bigger jobs: 60% to book and 40% on completion, shown on your quote before you accept.' },
-                { k: 'Insurance', v: 'Briks holds public liability insurance, and every trade is licensed in South Australia for their work. Certificate on request.' },
+                { k: 'Insurance', v: 'Briks holds public liability insurance, and the trades we book are licensed in South Australia where the work needs it. Certificate on request.' },
               ]}
             />
           </div>

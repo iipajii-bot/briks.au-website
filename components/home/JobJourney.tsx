@@ -1,6 +1,7 @@
 'use client'
 
-import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, motion, useInView } from 'framer-motion'
+import { useCalmMotion } from '@/components/motion/useCalmMotion'
 import { useEffect, useRef, useState } from 'react'
 
 /**
@@ -163,7 +164,7 @@ function StepItem({ step, i, onEnter, active }: { step: Step; i: number; onEnter
 
 export default function JobJourney({ steps }: { steps: readonly Step[] }) {
   const [active, setActive] = useState(0)
-  const reduced = !!useReducedMotion()
+  const reduced = useCalmMotion()
   return (
     <div className="mt-12 grid gap-10 md:grid-cols-12 md:gap-12">
       <ol className="m-0 list-none p-0 md:col-span-6">

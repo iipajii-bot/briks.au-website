@@ -1,6 +1,7 @@
 'use client'
 
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
+import { useCalmMotion } from '@/components/motion/useCalmMotion'
 import { useEffect, useState } from 'react'
 
 const ease = [0.16, 1, 0.3, 1] as const
@@ -32,7 +33,7 @@ export default function WordRotator({
 }) {
   const [index, setIndex] = useState(0)
   const [phase, setPhase] = useState<'reveal' | 'rotating'>('reveal')
-  const reduced = useReducedMotion()
+  const reduced = useCalmMotion()
 
   const firstWord = words[0]
   // Reveal completes after delay + char stagger + char duration

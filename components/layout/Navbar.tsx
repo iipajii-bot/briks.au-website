@@ -37,7 +37,7 @@ export default function Navbar() {
           }`}
           onMouseLeave={() => setOpenMega(null)}
         >
-          <div className="max-w-7xl mx-auto px-4 sm:px-5 lg:px-6">
+          <div className="max-w-[1200px] mx-auto px-4 sm:px-5 lg:px-8">
             <div className="flex items-center justify-between h-14 md:h-[60px]">
               {/* Logo */}
               <Link href="/" className="flex items-center gap-2.5 group cursor-pointer">
@@ -49,10 +49,10 @@ export default function Navbar() {
                   />
                 </div>
                 <span
-                  className="text-white font-extrabold text-sm md:text-base tracking-[0.15em] whitespace-nowrap"
+                  className="text-white font-extrabold text-sm md:text-base tracking-[0.15em] whitespace-nowrap max-[359px]:text-[12px] max-[359px]:tracking-[0.06em]"
                   style={{ fontFamily: 'var(--font-inter-tight)' }}
                 >
-                  BRIKS BUILDING SERVICES
+                  BRIKS<span className="lg:max-xl:sr-only"> BUILDING SERVICES</span>
                 </span>
               </Link>
 
@@ -70,7 +70,7 @@ export default function Navbar() {
                     >
                       <Link
                         href={link.href}
-                        className="inline-flex items-center gap-1 text-white/70 hover:text-white text-sm font-medium px-3 py-2 rounded-md transition-colors duration-150 tracking-wide cursor-pointer"
+                        className="inline-flex items-center gap-1 text-white/70 hover:text-white text-sm font-medium whitespace-nowrap px-2.5 xl:px-3 py-2 rounded-md transition-colors duration-150 tracking-wide cursor-pointer"
                       >
                         {link.label}
                         {hasMega && (
@@ -93,7 +93,7 @@ export default function Navbar() {
                 {sitePhone() && (
                   <a
                     href={sitePhoneHref()}
-                    className="bg-white hover:bg-[#fafaf7] text-[#8a6e3f] font-semibold text-sm px-5 py-2.5 rounded-md transition-colors duration-150 cursor-pointer min-h-[44px] inline-flex items-center gap-2"
+                    className="bg-white hover:bg-[#fafaf7] text-[#8a6e3f] whitespace-nowrap font-semibold text-sm px-4 xl:px-5 py-2.5 rounded-md transition-colors duration-150 cursor-pointer min-h-[44px] inline-flex items-center gap-2"
                     style={{ fontFamily: 'var(--font-inter-tight)' }}
                     aria-label={`Call ${sitePhone()}`}
                   >
@@ -108,6 +108,7 @@ export default function Navbar() {
                 onClick={() => setMobileOpen(true)}
                 className="lg:hidden text-white p-2 min-h-[44px] min-w-[44px] flex items-center justify-center hover:text-[#8a6e3f] hover:bg-white/5 rounded-md transition-all duration-150 cursor-pointer"
                 aria-label="Open navigation menu"
+                aria-expanded={mobileOpen}
               >
                 <Menu size={22} />
               </button>

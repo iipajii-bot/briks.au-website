@@ -38,7 +38,7 @@ const values = [
   {
     n: '04',
     title: 'Independent trades licensed in South Australia',
-    body: "Independent trades are licensed in South Australia for their own work. Briks coordinates rental repairs and maintenance. Anything over your approval limit, and every homeowner job, is quoted in writing before work starts. Before and after photos and one invoice from Briks for each finished job.",
+    body: "Independent trades are licensed in South Australia where the work needs it. Briks coordinates rental repairs and maintenance. Anything over your approval limit, and every homeowner job, is quoted in writing before work starts. Before and after photos and one invoice from Briks for each finished job.",
   },
 ]
 
@@ -58,7 +58,7 @@ const personSchema = {
   jobTitle: 'Founder',
   worksFor: { '@id': `${SITE.url}/#organization` },
   url: `${SITE.url}/about`,
-  sameAs: [SITE.social.linkedin],
+  ...(SITE.social.linkedin ? { sameAs: [SITE.social.linkedin] } : {}),
   homeLocation: {
     '@type': 'Place',
     address: {
@@ -110,7 +110,7 @@ export default function AboutPage() {
           <>
             Briks Building Services is an Adelaide maintenance coordinator.
             Tenants and property managers report a repair to us, we organise an
-            independent trade licensed in South Australia for their own work,
+            independent trade licensed in South Australia where the work needs it,
             get the price approved and see the job through. We also take
             private jobs for homeowners and businesses.
           </>
@@ -146,7 +146,7 @@ export default function AboutPage() {
             >
               <p>
                 Adelaide has good tradies. Honest, skilled, fair-priced. The
-                problem is never the work — it&rsquo;s everything around it.
+                hard part is rarely the work. It&rsquo;s everything around it.
                 Finding one who answers the phone. Getting a written quote
                 inside a week. Locking in a start date that holds. Paying one
                 invoice instead of three.
@@ -188,18 +188,20 @@ export default function AboutPage() {
                   Founder · Adelaide
                 </p>
               </div>
-              <Link
-                href={SITE.social.linkedin}
-                target="_blank"
-                rel="noopener"
-                className="group inline-flex items-center gap-2 text-sm text-[#8a6e3f] hover:text-[#b89868] transition-colors"
-              >
-                LinkedIn
-                <ArrowUpRight
-                  size={14}
-                  className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                />
-              </Link>
+              {SITE.social.linkedin && (
+                <Link
+                  href={SITE.social.linkedin}
+                  target="_blank"
+                  rel="noopener"
+                  className="group inline-flex items-center gap-2 text-sm text-[#8a6e3f] hover:text-[#b89868] transition-colors"
+                >
+                  LinkedIn
+                  <ArrowUpRight
+                    size={14}
+                    className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  />
+                </Link>
+              )}
             </div>
           </div>
         </div>
@@ -267,7 +269,7 @@ export default function AboutPage() {
               { label: 'Founder', value: 'Pargat Singh' },
               { label: 'City', value: 'Adelaide' },
               { label: 'Insurance', value: 'Public liability' },
-              { label: 'Quotes', value: 'Within 2 business days' },
+              { label: 'Quotes', value: 'In writing first' },
             ].map((item) => (
               <div
                 key={item.label}

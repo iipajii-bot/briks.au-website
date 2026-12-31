@@ -1,6 +1,7 @@
 'use client'
 
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion } from 'framer-motion'
+import { useCalmMotion } from '@/components/motion/useCalmMotion'
 import { useId, useState } from 'react'
 
 /**
@@ -23,7 +24,7 @@ const fmt = (n: number) => `$${n.toLocaleString('en-AU')}`
 
 export default function ApprovalSlider() {
   const [limit, setLimit] = useState(500)
-  const reduced = useReducedMotion()
+  const reduced = useCalmMotion()
   const id = useId()
   const ahead = JOBS.filter((j) => j.price <= limit).length
   const pct = ((limit - 200) / (1000 - 200)) * 100

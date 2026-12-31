@@ -19,7 +19,7 @@ const standards = [
   {
     icon: ShieldCheck,
     title: 'Independent trades licensed in South Australia',
-    body: 'Independent trades are licensed in South Australia for their own work.',
+    body: 'Independent trades are licensed in South Australia where the work needs it.',
   },
   {
     icon: Wallet,
@@ -62,7 +62,7 @@ export default function NetworkPage() {
           </>
         }
         subtitle={
-          <>Independent trades, licensed in South Australia for their own work. We organise repairs, maintenance and renovation work. Homeowners and businesses get a written quote before work starts.</>
+          <>Independent trades, licensed in South Australia where the work needs it. We organise repairs, maintenance and renovation work. Homeowners and businesses get a written quote before work starts.</>
         }
       />
 
@@ -111,7 +111,7 @@ export default function NetworkPage() {
           >
             How jobs get assigned.
           </h2>
-          <p className="text-[#3a3735] text-base md:text-lg leading-relaxed mb-6">One phone number for all, and one invoice from Briks for each finished job. Briks organises the repair or maintenance work with independent trades. Trades are licensed in South Australia for their own work.</p>
+          <p className="text-[#3a3735] text-base md:text-lg leading-relaxed mb-6">One phone number for all, and one invoice from Briks for each finished job. Briks organises the repair or maintenance work with independent trades. Trades are licensed in South Australia where the work needs it.</p>
           <p className="text-[#3a3735] text-base md:text-lg leading-relaxed mb-6">Heritage waterproofing: a trade licensed in South Australia for that work. Switchboard upgrades: an electrician licensed in South Australia for electrical work. A leaking tap: a plumber licensed in South Australia for plumbing work finds the source and quotes the fix.</p>
           <p className="text-[#3a3735] text-base md:text-lg leading-relaxed">If anyone is in danger, call 000. Briks can organise the repair afterwards during business hours. Renovations and fit-outs for homeowners and businesses get a written quote before work starts.</p>
         </div>
